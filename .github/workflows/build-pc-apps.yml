@@ -18,16 +18,14 @@ permissions:
 
 jobs:
   build-windows:
-    # Qt 6.8.3 is built for MSVC 2022; pin the runner so its matching
-    # Visual Studio generator and toolset remain installed.
-    runs-on: windows-2022
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.8.3'
+          version: '6.9.3'
           arch: 'win64_msvc2022_64'
           modules: 'qtmultimedia qtwebsockets'
           cache: true
@@ -37,7 +35,7 @@ jobs:
         env:
           RAIN_URL: ${{ inputs.server_url || vars.RAIN_SERVER_URL || 'http://localhost:8000' }}
         run: |
-          cmake -S pc_client -B build -G "Visual Studio 17 2022" -A x64 `
+          cmake -S pc_client -B build -A x64 `
             -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR" `
             "-DRAIN_DEFAULT_SERVER_URL=$env:RAIN_URL"
           cmake --build build --config Release --parallel
@@ -83,7 +81,7 @@ jobs:
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.8.3'
+          version: '6.9.3'
           modules: 'qtmultimedia qtwebsockets'
           cache: true
 
