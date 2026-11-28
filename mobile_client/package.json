@@ -1,0 +1,1 @@
+{"name":"rain-defender-mobile","version":"1.0.0","private":true,"type":"module","scripts":{"sync":"node scripts/sync.js","predev":"npm run sync","dev":"vite","prebuild":"npm run sync","build":"vite build && node scripts/cache.js"},"devDependencies":{"@capacitor/cli":"^8.6.3","vite":"7.3.7"},"dependencies":{"@capacitor/android":"^8.6.3","@capacitor/core":"^8.6.3"}}

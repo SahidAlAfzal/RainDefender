@@ -1,0 +1,12 @@
+.DS_Store
+save_data.json
+/pc_client/build/
+/mobile_client/node_modules/
+/mobile_client/dist/
+/mobile_client/public/assets/
+/mobile_client/android/.gradle/
+/mobile_client/android/app/build/
+/mobile_client/android/*.apk
+/server/__pycache__/
+/server/*.db*
+/server/.venv/

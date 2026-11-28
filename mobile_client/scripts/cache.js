@@ -1,0 +1,11 @@
+import {readdir,readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const paths=(await readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile()).map(f=>'./'+(f.parentPath+'/'+f.name).replace(/^.*?dist\//,'')).sort();
+const hash=createHash('sha256');for(const path of paths)hash.update(await readFile('dist/'+path));
+await writeFile('dist/sw.js',`const name='rain-mobile-${hash.digest('hex').slice(0,12)}';
+const files=${JSON.stringify(paths)};
+self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rain-mobile-')&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+const urls=new Set(files.map(p=>new URL(p,self.registration.scope).href));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;let url=e.request.url;if(url===self.registration.scope)url=new URL('./index.html',self.registration.scope).href;if(urls.has(url))e.respondWith(caches.open(name).then(c=>c.match(url)).then(hit=>hit||fetch(e.request)));});
+`);

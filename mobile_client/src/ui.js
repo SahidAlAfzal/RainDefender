@@ -1,0 +1,74 @@
+import {catalog,categories,price,titles} from './catalog.js';
+import {fresh,owns,score,store} from './save.js';
+import {Community} from './network.js';
+const root=document.querySelector('#ui');
+function el(tag,cls='',text=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;}
+function button(label,fn,cls='',disabled=false){const b=el('button',cls,label);b.disabled=disabled;b.onclick=fn;return b;}
+function field(value,max=200){const i=el('input');i.value=value;i.maxLength=max;return i;}
+export class UI{
+ constructor(a,p,start,resume,abandon){
+  Object.assign(this,{a,p,start,resume,abandon,cat:0,idx:0,tab:0,run:false});this.net=new Community(p,()=>this.updateCommunity());this.home();
+ }
+ shell(page,title){
+  this.page=page;root.hidden=false;root.replaceChildren();const bar=el('header','bar'),logo=el('img');logo.src='./icon-192.png';logo.alt='';
+  bar.append(logo,el('span','',this.p.name),el('b','',this.p.coins+' coins   ·   '+score(this.p).total_stars+' / 12 ★'));root.append(bar);
+  const box=el('section','panel page');if(title){const h=el('div','head');h.append(el('h2','',title),button('Menu',()=>this.home(),'small'));box.append(h);root.append(box);}return box;
+ }
+ home(){this.abandon();const b=this.shell('home'),split=el('div','split'),hero=el('div','hero');hero.append(el('p','','The Broken Seasons'),el('h1','','Rain Defender'),el('small','','Endless best   '+this.p.endlessBest+' pts'));b.className='panel buttons';for(const [s,fn] of [['Story Mode',()=>this.chapters()],['Endless Mode',()=>this.play(0,'endless')],['Wardrobe & Shop',()=>this.wardrobe()],['Community',()=>this.community(true)],['Settings',()=>this.settings()]])b.append(button(s,fn,s==='Story Mode'?'primary':''));split.append(hero,b);root.append(split);}
+ chapters(){const b=this.shell('chapters','Chapter Select'),grid=el('div','grid');titles.forEach((t,i)=>{const r=this.p.records[i];
+  const btn=button((i+1)+'. '+t,()=>{this.runStats=[];this.story(i);},'card');btn.append(el('small','','★'.repeat(r.stars)+'☆'.repeat(3-r.stars)+'   ·   Best '+r.score+'   ·   '+(r.time?r.time.toFixed(1)+'s':'Open')));grid.append(btn);});b.append(grid);}
+ story(i){const b=this.shell('story',titles[i]);b.append(el('p','muted',i===3?'The cyclone has cut off the fortress. Collect wrenches at camp, brace your shield against arrows, and lower the drawbridge.':i===2?'Your balloon is grounded below the fortress. Feed the bonfire and protect your warmth for 95 seconds. When the storm clears, walk east.':i===1?'Cross the flooded road and mine ore under the quarry roof. Forge twelve ores at camp, then board the balloon.':'Take wheat at the tent. Load twelve bundles into the boat, then walk to its bow.'),button('Begin chapter',()=>this.play(i,'story'),'primary'));}
+ play(i,mode){this.page='game';root.hidden=true;this.start(i,mode);}
+ pause(){const b=this.shell('pause','Paused');b.append(button('Resume',()=>{this.page='game';root.hidden=true;this.resume();},'primary'));}
+ result(g,won,r){const b=this.shell('result',won?'Chapter clear':g.mode==='endless'?'Endless Downpour':'Lost to the storm');if(won)b.append(el('h2','status','★'.repeat(r.stars)+'☆'.repeat(3-r.stars)));b.append(el('h3','',r.points+' points   ·   +'+r.coins+' coins'),el('p','muted',g.t.toFixed(1)+'s   ·   '+g.dodged+' drops dodged   ·   '+g.bank+' banked'));const row=el('div','row');if(won){
+   this.runStats??=[];this.runStats[g.chapter]={time:g.t,dodged:g.dodged,bank:g.bank,points:r.points,stars:r.stars};
+   if(g.chapter<3)row.append(button('Next chapter',()=>this.story(g.chapter+1),'primary'));
+   else row.append(button('Victory',()=>this.victory(),'primary'));
+  }row.append(button('Replay',()=>this.play(g.chapter,g.mode)),button('Chapter select',()=>this.chapters()));b.append(row);this.net.sync();}
+ victory(){
+  const b=this.shell('victory','The seasons return'),totals={time:0,dodged:0,bank:0,points:0,stars:0};
+  for(const stage of this.runStats.filter(Boolean))for(const k of Object.keys(totals))totals[k]+=stage[k];
+  b.append(el('h3','status','Sanctuary Fortress · Victory'),
+   el('p','muted',Math.floor(totals.time/60)+'m '+Math.floor(totals.time%60)+'s   ·   '+totals.dodged+' drops dodged   ·   '+totals.bank+' items banked'),
+   el('p','',totals.points+' points   ·   '+totals.stars+' stars this run'),
+   button('Leaderboard',()=>{this.tab=0;this.community(true);},'primary'));
+ }
+ wardrobe(){
+  const b=this.shell('wardrobe','Wardrobe & Shop'),wrap=el('div','ward'),left=el('div','stack'),right=el('div'),tabs=el('div','tabs'),tiles=el('div','tiles');
+  this.preview=el('canvas','preview');this.preview.width=160;this.preview.height=128;
+  let outfit=[...this.p.outfit];if(this.cat<5)outfit[this.cat]=catalog[this.cat][this.idx];this.frames=this.a.composite(outfit);
+  left.append(this.preview,button(this.run?'Preview · Run':'Preview · Idle',()=>{this.run=!this.run;this.wardrobe();}));
+  categories.forEach((n,c)=>tabs.append(button(n,()=>{this.cat=c;this.idx=c<5?catalog[c].indexOf(this.p.outfit[c]):0;this.wardrobe();},c===this.cat?'on':'')));
+  const c=this.cat,i=this.idx;catalog[c].forEach((n,j)=>tiles.append(button(n+' · '+(this.p.outfit[c]===n?'Equipped':owns(this.p,c,j)?'Owned':price(c,j)+' coins'),()=>{this.idx=j;this.wardrobe();},i===j?'on':'')));
+  const owned=owns(this.p,c,i),id=catalog[c][i],cost=price(c,i);
+  right.append(tabs,tiles);if(c===5)right.append(el('p','muted',i?'Dash recharges 10% faster.':'Start with 115 maximum HP.'));
+  right.append(button(owned?(c===5?'Owned':this.p.outfit[c]===id?'Equipped':'Equip'):this.p.coins<cost?'Need '+(cost-this.p.coins)+' more coins':'Buy · '+cost+' coins',()=>{
+   if(!owned){if(this.p.coins<cost)return;this.p.coins-=cost;this.p.owned.push(id);}if(c<5)this.p.outfit[c]=id;store(this.p);this.wardrobe();
+  },'primary',owned?(c===5||this.p.outfit[c]===id):this.p.coins<cost));wrap.append(left,right);b.append(wrap);
+ }
+ animate(t){if(this.page!=='wardrobe')return;const c=this.preview.getContext('2d'),row=this.frames[this.run?2:0],frame=row[Math.floor(t*(this.run?11:5))%row.length];c.clearRect(0,0,160,128);c.imageSmoothingEnabled=false;c.drawImage(frame,0,125-frame.feet*2,160,128);}
+ settings(){
+  const b=this.shell('settings','Settings'),grid=el('div','fields'),name=field(this.p.name,24),url=field(this.p.url,256),note=el('p','status');
+  for(const [s,input] of [['Player name',name],['Community server URL',url]]){const l=el('label','',s);l.append(input);grid.append(l);}b.append(grid);
+  const row=el('div','tiles'),soundLabel=()=>this.p.audio?'Sound effects · On':'Sound effects · Off';
+  const toggle=button(soundLabel(),()=>{this.p.audio=!this.p.audio;store(this.p);toggle.textContent=soundLabel();});row.append(toggle);b.append(row);
+  const save=button('Save settings',()=>{let u=url.value.trim();if(u){try{const parsed=new URL(u);if(!['http:','https:'].includes(parsed.protocol))throw Error();u=parsed.href.replace(/\/+$/,'');}catch{note.textContent='Enter an HTTP or HTTPS server URL.';return;}}
+   if(!name.value.trim()){note.textContent='Enter a player name.';return;}this.net.close();this.p.name=name.value.trim();this.p.url=u;store(this.p);this.settings();},'primary');
+  let armed=false;const reset=button('Reset save',()=>{if(!armed){armed=true;reset.textContent='Confirm erase';return;}this.net.close();Object.assign(this.p,fresh());store(this.p);this.cat=this.idx=0;this.home();});
+  const actions=el('div','row');actions.append(save,reset,button('Community',()=>this.community(true)));b.append(actions,note);
+ }
+ community(connect=false){
+  const b=this.shell('community','Community'),row=el('div','tabs');this.status=el('span','status');
+  row.append(button('Leaderboard',()=>{this.tab=0;this.community();},this.tab?'':'on'),button('Live chat',()=>{this.tab=1;this.community();},this.tab?'on':''),button('Refresh',()=>this.net.online?this.net.sync():this.net.connect()),button('Settings',()=>this.settings()),this.status);b.append(row);
+  this.list=el('div','scroll'+(this.tab?' feed':''));b.append(this.list);
+  if(this.tab){const input=field('',200);input.placeholder='Message global chat';input.setAttribute('aria-label','Chat message');const send=()=>{if(this.net.send(input.value))input.value='';};const f=el('form','chatinput');f.onsubmit=e=>{e.preventDefault();send();};const submit=el('button','','Send');f.append(input,submit);b.append(f);
+   const pills=el('div','tiles');for(const s of ['GG!','Check the leaderboard!','Storm incoming!','On mobile!'])pills.append(button(s,()=>this.net.send(s)));b.append(pills);}
+  this.updateCommunity();if(connect)this.net.connect();
+ }
+ updateCommunity(){if(this.page!=='community'||!this.list)return;this.status.textContent=this.net.online?'Online • '+this.net.count+' active':this.p.url?'Offline mode':'Offline · Set server URL in Settings';this.list.replaceChildren();
+  if(this.tab){for(const m of this.net.messages)this.list.append(el('p','',new Date(m.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'  ['+m.platform+'] '+m.sender+'   '+m.text));if(!this.net.messages.length)this.list.append(el('p','muted',this.net.online?'No messages yet.':'Connect to a server to chat.'));this.list.scrollTop=this.list.scrollHeight;}
+  else{const table=el('table'),head=el('tr');for(const n of ['Rank','Player','Platform','Stars','Points'])head.append(el('th','',n));table.append(head);
+   const s=score(this.p),rows=this.net.online?this.net.entries:[{...s,rank:1,total_points:s.story_score+s.endless_best+s.total_stars*500}];
+   for(const r of rows){const tr=el('tr',r.platform==='MOB'&&r.player_name===this.p.name?'mine':'');for(const v of [r.rank,r.player_name,'['+r.platform+']',r.total_stars+'/12',r.total_points])tr.append(el('td','',String(v)));table.append(tr);}this.list.append(table);}
+ }
+}

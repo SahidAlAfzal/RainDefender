@@ -1,0 +1,269 @@
+{
+  "coordinates": "Pixel dimensions. Zero-based rows from top, columns from left. Paths relative to assets/.",
+  "layout_source": "Measured PNGs and visual interpretation of poses. READ ME.txt files contain license terms only. Blizzard cell size is also in its filename.",
+  "sheets": {
+    "p1": {
+      "path": "baked/p1_sheet.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "animation_rows": {
+        "idle": 0,
+        "walk": 1,
+        "run": 2,
+        "jump": 3,
+        "arms_raised_airborne": 4,
+        "arm_action": 5,
+        "hurt_fall_to_ground": 6
+      },
+      "frames_per_row": [
+        5,
+        8,
+        8,
+        4,
+        4,
+        6,
+        10
+      ]
+    },
+    "p2": {
+      "path": "baked/p2_sheet.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "animation_rows": {
+        "idle": 0,
+        "walk": 1,
+        "run": 2,
+        "jump": 3,
+        "arms_raised_airborne": 4,
+        "arm_action": 5,
+        "hurt_fall_to_ground": 6
+      },
+      "frames_per_row": [
+        5,
+        8,
+        8,
+        4,
+        4,
+        6,
+        10
+      ]
+    },
+    "campfire": {
+      "path": "GandalfHardcore FREE Platformer Assets/Animated Sprites/Campfire sheet.png",
+      "sheet_width": 160,
+      "sheet_height": 256,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 5,
+      "rows": 8,
+      "row_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "campfire_with_food": {
+      "path": "GandalfHardcore FREE Platformer Assets/Animated Sprites/Campfire with food sheet.png",
+      "sheet_width": 160,
+      "sheet_height": 256,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 5,
+      "rows": 8,
+      "row_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "portal": {
+      "path": "GandalfHardcore FREE Platformer Assets/Animated Sprites/GandalfHardcore Portal sheet.png",
+      "sheet_width": 640,
+      "sheet_height": 64,
+      "frame_width": 64,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 1,
+      "row_indices": [
+        0
+      ]
+    },
+    "water_tiles": {
+      "path": "GandalfHardcore FREE Platformer Assets/Animated Sprites/GandalfHardcore Water Tiles sheet.png",
+      "sheet_width": 160,
+      "sheet_height": 192,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 5,
+      "rows": 6,
+      "surface_rows": [
+        0,
+        2,
+        4
+      ],
+      "submerged_rows": [
+        1,
+        3,
+        5
+      ]
+    },
+    "animated_water_tiles": {
+      "path": "GandalfHardcore FREE Platformer Assets/Animated Sprites/GandalfHardcore Animated Water Tiles.png",
+      "sheet_width": 640,
+      "sheet_height": 352,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 20,
+      "rows": 11,
+      "description": "Tile atlas. Each cell is one tile.",
+      "row_indices": {
+        "slopes": [
+          0,
+          1
+        ],
+        "surface": [
+          2
+        ],
+        "waterfall": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "waterline": [
+          7
+        ],
+        "edges_and_floor": [
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    "blizzard": {
+      "path": "GandalfHardcore FREE Platformer Assets/Snow blizzard sheet frame size 484x274.png",
+      "sheet_width": 2420,
+      "sheet_height": 1644,
+      "frame_width": 484,
+      "frame_height": 274,
+      "columns": 5,
+      "rows": 6,
+      "row_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "floor": {
+      "path": "GandalfHardcore FREE Platformer Assets/Floor Tiles1.png",
+      "sheet_width": 288,
+      "sheet_height": 576,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 9,
+      "rows": 18
+    },
+    "boat": {
+      "path": "GandalfHardcore FREE Platformer Assets/Boat.png",
+      "sheet_width": 800,
+      "sheet_height": 32,
+      "frame_width": 80,
+      "frame_height": 32,
+      "columns": 10,
+      "rows": 1
+    },
+    "wheat": {
+      "path": "GandalfHardcore FREE Platformer Assets/Wheat.png",
+      "sheet_width": 256,
+      "sheet_height": 32,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 8,
+      "rows": 1
+    },
+    "archer_red": {
+      "path": "GandalfHardcore Archer/GandalfHardcore Archer red sheet.png",
+      "sheet_width": 704,
+      "sheet_height": 320,
+      "frame_width": 64,
+      "frame_height": 64,
+      "columns": 11,
+      "rows": 5,
+      "frames_per_row": [
+        5,
+        11,
+        8,
+        5,
+        6
+      ],
+      "animation_rows": {
+        "idle": 0,
+        "bow_draw_and_shoot": 1
+      },
+      "release_column": 8
+    },
+    "archer_black": {
+      "path": "GandalfHardcore Archer/GandalfHardcore Archer black sheet.png",
+      "sheet_width": 704,
+      "sheet_height": 320,
+      "frame_width": 64,
+      "frame_height": 64,
+      "columns": 11,
+      "rows": 5,
+      "frames_per_row": [
+        5,
+        11,
+        8,
+        5,
+        6
+      ],
+      "animation_rows": {
+        "idle": 0,
+        "bow_draw_and_shoot": 1
+      },
+      "release_column": 8
+    },
+    "archer_arrow": {
+      "path": "GandalfHardcore Archer/arrow.png",
+      "sheet_width": 30,
+      "sheet_height": 5,
+      "frame_width": 30,
+      "frame_height": 5,
+      "columns": 1,
+      "rows": 1,
+      "frames_per_row": [
+        1
+      ]
+    }
+  },
+  "regions": {
+    "potion": {
+      "path": "GandalfHardcore FREE Platformer Assets/Alchemy Decor.png",
+      "x": 45,
+      "y": 43,
+      "width": 6,
+      "height": 8
+    }
+  }
+}

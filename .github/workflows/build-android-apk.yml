@@ -1,0 +1,52 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile_client/**'
+      - 'assets/**'
+      - '.github/workflows/build-android-apk.yml'
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: Optional default backend URL
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile_client
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mobile_client/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_SERVER_URL: ${{ inputs.server_url || vars.RAIN_SERVER_URL || '' }}
+      - run: npx cap sync android
+      - name: Assemble debug APK
+        working-directory: mobile_client/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          mv app/build/outputs/apk/debug/app-debug.apk RainDefender-debug.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RainDefender-debug.apk
+          path: mobile_client/android/RainDefender-debug.apk
+          archive: false
+          if-no-files-found: error
