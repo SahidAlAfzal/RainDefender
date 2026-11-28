@@ -18,7 +18,9 @@ permissions:
 
 jobs:
   build-windows:
-    runs-on: windows-latest
+    # Qt 6.8.3 is built for MSVC 2022; pin the runner so its matching
+    # Visual Studio generator and toolset remain installed.
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v7
 
