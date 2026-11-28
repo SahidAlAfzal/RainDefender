@@ -41,7 +41,7 @@ With Homebrew Qt 6 and CMake installed, run from the repository root:
 ```sh
 cmake -S pc_client -B pc_client/build -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
 cmake --build pc_client/build --parallel
-./pc_client/build/rain_defender
+open pc_client/build/RainDefender.app
 ```
 
 For a Qt Online Installer SDK, substitute its macOS Qt prefix and install the matching Multimedia and WebSockets components. Community defaults to `http://localhost:8000`.

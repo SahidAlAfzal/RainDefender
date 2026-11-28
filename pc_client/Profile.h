@@ -3,8 +3,11 @@
 #include <QStringList>
 #include <array>
 
-// Default for new profiles. Settings overrides this value.
-inline constexpr char kDefaultServerUrl[] = "http://localhost:8000";
+// CMake can bake the deployment URL into the app. Settings may override it.
+#ifndef RAIN_DEFAULT_SERVER_URL
+#define RAIN_DEFAULT_SERVER_URL "http://localhost:8000"
+#endif
+inline constexpr char kDefaultServerUrl[] = RAIN_DEFAULT_SERVER_URL;
 
 struct ChapterRecord {int stars=0,score=0; double seconds=0;};
 struct Reward {int stars=0,timeBonus=0,hpBonus=0,dodges=0,coins=0;

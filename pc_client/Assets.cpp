@@ -14,9 +14,25 @@
 #include <stdexcept>
 
 Assets::Assets() {
-    QDir root(RAIN_ASSET_DIR);
-    if (!root.exists("asset_manifest.json"))
-        root = QDir(QCoreApplication::applicationDirPath() + "/../../assets");
+    const QDir appDir(QCoreApplication::applicationDirPath());
+    const QStringList candidates = {
+        appDir.filePath("assets"),
+        appDir.filePath("../Resources/assets"),
+        QDir::current().filePath("assets"),
+        QDir::current().filePath("../assets"),
+        QDir::current().filePath("../../assets")
+    };
+    QString assetDirectory;
+    for (const QString &candidate : candidates) {
+        QDir directory(candidate);
+        if (directory.exists("asset_manifest.json")) {
+            assetDirectory = directory.absolutePath();
+            break;
+        }
+    }
+    if (assetDirectory.isEmpty())
+        throw std::runtime_error("Could not find asset_manifest.json beside the app or in development asset paths");
+    const QDir root(assetDirectory);
     QFile file(root.filePath("asset_manifest.json"));
     if (!file.open(QIODevice::ReadOnly)) throw std::runtime_error(file.errorString().toStdString());
     const auto manifest = QJsonDocument::fromJson(file.readAll()).object();

@@ -42,18 +42,26 @@ Reward Profile::clear(int c,double t,int hp,int maxHp,int d){
     if(!record.seconds || t<record.seconds)record.seconds=t;
     return r;
 }
-QString Profile::path(){return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)+"/save_data.json";}
+QString Profile::path(){
+    const QString directory=QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    if(directory.isEmpty() || !QDir().mkpath(directory)) return {};
+    return QDir(directory).filePath("save_data.json");
+}
 bool Profile::save() const{
+    const QString savePath=path();
+    if(savePath.isEmpty()) return false;
     QJsonArray results;
     for(auto r:records)results.append(QJsonObject{{"stars",r.stars},{"bestScore",r.score},{"bestSeconds",r.seconds}});
     QJsonObject data{{"playerName",name},{"serverUrl",url},{"audio",audio},{"unlockAll",unlockAll},{"coins",coins},
         {"endlessBest",endlessBest},{"legacyChapter",legacyChapter},{"owned",QJsonArray::fromStringList(owned)},
         {"outfit",QJsonArray::fromStringList(outfit)},{"chapters",results}};
-    QDir().mkpath(QFileInfo(path()).absolutePath());QSaveFile f(path());
+    QSaveFile f(savePath);
     auto bytes=QJsonDocument(data).toJson();return f.open(QIODevice::WriteOnly)&&f.write(bytes)==bytes.size()&&f.commit();
 }
 void Profile::load(){
-    QFile f(path());
+    const QString savePath=path();
+    if(savePath.isEmpty()) return;
+    QFile f(savePath);
     if(!f.exists()){
         QSettings old;legacyChapter=std::clamp(old.value("story/highestChapter",1).toInt()-1,0,3);
         endlessBest=std::max(0,old.value("endless/banked",0).toInt());return;

@@ -4,7 +4,7 @@
 int main(int argc,char **argv) {
     QApplication app(argc,argv);
     app.setOrganizationName("Rain Defender");
-    app.setApplicationName("The Broken Seasons");
+    QCoreApplication::setApplicationName("RainDefender");
     try {
         GameWidget game;
         game.show();
