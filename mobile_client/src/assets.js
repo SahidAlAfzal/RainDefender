@@ -11,9 +11,14 @@ export async function assets(){
  await Promise.all(catalog.slice(0,5).flatMap((items,c)=>items.map(async id=>{layers[id]=await load(layerPath(c,id));})));
  function slice(im,s){return Array.from({length:s.rows},(_,r)=>Array.from({length:s.frames_per_row?.[r]??s.columns},(_,i)=>cut(im,i*s.frame_width,r*s.frame_height,s.frame_width,s.frame_height)));}
  for(const k of sheetNames)sheets[k]=slice(images[k],manifest.sheets[k]);
- function composite(outfit){
+ await Promise.all(Object.entries(manifest.polish_sheets).map(async ([id,s])=>{sheets[id]=slice(await load(s.path),s);}));
+ await Promise.all(Object.values(manifest.hat_layers).filter(s=>s.path.includes('/Male Hat/')).map(async s=>{
+  layers[s.path.split('/').pop().slice(0,-4)]=await load(s.path);
+ }));
+ function composite(outfit,hat){
   const c=surface(800,448),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
   for(const i of [0,3,2,4,1])ctx.drawImage(layers[outfit[i]],0,0);
+  if(layers[hat])ctx.drawImage(layers[hat],0,0);
   const rows=slice(c,manifest.sheets.p1);
   for(const frames of rows)for(const f of frames){const pixels=f.getContext('2d').getImageData(0,0,80,64).data;let n=80*64-1;while(n>=0&&!pixels[4*n+3])n--;f.feet=1+Math.floor(n/80);}
   return rows;

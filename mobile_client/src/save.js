@@ -7,7 +7,7 @@ function defaultServerUrl(){
  return !Capacitor.isNativePlatform() && /^https?:$/.test(location.protocol)?location.origin:'';
 }
 const key='rain.defender.mobile.v1';
-export const fresh=()=>({name:'Traveler',url:defaultServerUrl(),audio:true,coins:0,endlessBest:0,owned:[],outfit:catalog.slice(0,5).map(a=>a[0]),records:Array.from({length:4},()=>({stars:0,score:0,time:0}))});
+export const fresh=()=>({name:'Traveler',url:defaultServerUrl(),audio:true,coins:0,endlessBest:0,owned:[],equippedHat:'None',equippedCompanion:'None',outfit:catalog.slice(0,5).map(a=>a[0]),records:Array.from({length:4},()=>({stars:0,score:0,time:0}))});
 export function load(){try{const p={...fresh(),...JSON.parse(localStorage.getItem(key))};p.unlockAll=true;p.url=normalizeUrl(p.url);return p;}catch{const p=fresh();p.unlockAll=true;return p;}}
 export const store=p=>localStorage.setItem(key,JSON.stringify(p));
 export const owns=(p,c,i)=>!price(c,i)||p.owned.includes(catalog[c][i]);

@@ -9,11 +9,12 @@ function ground(x,forge){if(!forge||x<=560)return 622;for(let i=1;i<knots.length
 function wind(t){return (Math.floor(t/16.5)%2?-1:1)*(1-2*ease(clamp((t%16.5-6)/2.4,0,1)));}
 const draw=(c,img,x,y,w,h)=>c.drawImage(img,Math.round(x-w/2),Math.round(y-h),w,h);
 function line(c,x,y,X,Y,color,width){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(Math.round(x),Math.round(y));c.lineTo(Math.round(X),Math.round(Y));c.stroke();}
-function text(c,s,x,y,size=19,color='#fff1ce'){c.fillStyle=color;c.font='bold '+size+'px monospace';c.fillText(s,x,y);}
+function text(c,s,x,y,size=19,color='#fff1ce'){c.fillStyle=color;c.font='bold '+size+'px Alegreya';c.fillText(s,x,y);}
 export function sky(c,a,season,t,cam){
  a.skies[season].forEach((img,i)=>{const x=-Math.floor((cam*(.035+i*.105)+t*(i+1)*1.3)%2048);c.drawImage(img,x,-48,2048,692);if(x+2048<1280)c.drawImage(img,x+2048,-48,2048,692);});
  for(let i=0;i<6;i++){const x=(i*271+t*(5+i)-cam*.17+4000)%1580-160;draw(c,a.images['cloud'+(i+1)],x,95+i%3*45,160+i*11,40);}
 }
+import {drawWorldPolish} from "./polish.js";
 export class Game {
  constructor(a,profile,chapter,mode,finish,sound){
   Object.assign(this,{a,chapter,mode,finish,sound,forge:mode==='story'&&chapter===1,width:mode==='endless'?1280:chapter===1?2400:2304,
@@ -26,7 +27,7 @@ export class Game {
   this.ground=this.stage?this.stage.ground:x=>ground(x,this.forge);
   if(this.stage){this.width=this.stage.width;this.x=this.stage.start;this.y=this.ground(this.x);}
   this.maxHP=this.hp=profile.owned.includes("Traveler's Flask")?115:100;this.recharge=profile.owned.includes('Swift Boots Charm')?1.1:1;
-  this.sprite=a.composite(profile.outfit);this.terrain=surface(this.width,720);const c=this.terrain.getContext('2d');c.imageSmoothingEnabled=false;
+  this.profile=profile;this.petX=this.x-52;this.fxTime=-10;this.sprite=a.composite(profile.outfit,profile.equippedHat);this.terrain=surface(this.width,720);const c=this.terrain.getContext('2d');c.imageSmoothingEnabled=false;
   for(let x=0;x<this.width;x++){let y=Math.round(this.ground(x));c.fillStyle=this.pass?'#36424d':this.siege?'#38343b':this.forge?'#503e31':'#443b31';c.fillRect(x,y,1,720-y);c.drawImage(a.sheets.floor[this.pass?12:0][1],x%32,0,1,8,x,y,1,12);
    c.fillStyle=this.pass?'#465461':this.siege?'#49424a':'#5c4938';for(let d=22+(Math.floor(x/8)*17)%23;y+d<720;d+=31)c.fillRect(x,y+d,1,2);}
  }
@@ -43,12 +44,19 @@ export class Game {
  burst(x,y,color){for(let i=0;i<5;i++)this.sparks.push({x,y,vx:(Math.random()-.5)*105,vy:-40-Math.random()*100,life:.25,color});}
  step(dt,k){
   if(this.ended||this.paused)return;this.t+=dt;
+  if(this.siege && this.shieldBefore!==undefined && this.shieldBefore!==this.siege.durability){
+   if(!this.siege.durability)this.effect("debuff black");else if(this.shieldBefore<this.siege.durability)this.effect("buff blue");
+  }
+  if(this.hp<this.hpBefore)this.effect("blood");else if(this.hp>this.hpBefore)this.effect("hearts");
+  if(this.pass && this.t-this.fxTime>1){if(this.pass.warmth===0)this.effect("debuff");else if(this.pass.warmth>this.warmBefore)this.effect("hearts");}
+  this.hpBefore=this.hp;this.shieldBefore=this.siege?.durability;this.warmBefore=this.pass?.warmth;
+  this.petX+=(this.x-this.face*52-this.petX)*(-Math.expm1(-6*dt));
   if(this.flight){this.flight+=dt;this.x+=(532-this.x)*Math.min(1,12*dt);this.y=568-660*(this.flight/2)**2;if(this.flight>=2)this.end(true);return;}
   const dir=Number(k.right)-Number(k.left);
   for(const key of ['dash','swift','canopy','grace','cooldown'])this[key]=Math.max(0,this[key]-dt*(key==='cooldown'?this.recharge:1));
   if(k.jump&&!this.lastJump&&this.grounded){this.vy=-530;this.grounded=false;}this.lastJump=k.jump;
   if(this.siege){this.siege.guard=!!k.shield&&this.siege.durability>0;if(this.siege.guard)this.dash=0;}
-  if(!this.siege?.guard&&k.dash&&!this.lastDash&&!this.cooldown){this.dash=.36;this.cooldown=1.65;this.dashFace=dir||this.face;}this.lastDash=k.dash;
+  if(!this.siege?.guard&&k.dash&&!this.lastDash&&!this.cooldown){this.effect("lines");this.dash=.36;this.cooldown=1.65;this.dashFace=dir||this.face;}this.lastDash=k.dash;
   const flooded=this.forge&&this.x>=1024&&this.x<1344&&this.y>=612;
   const speed=270*(this.siege?.guard ? .55 : 1)*(this.swift?1.5:(1-.06*this.cargo)*(flooded?.6:1));
   this.v=this.dash?this.dashFace*(speed+(420-speed)*Math.min(1,this.dash/.18)):this.v+clamp(dir*speed-this.v,-850*dt,850*dt);
@@ -88,7 +96,7 @@ export class Game {
    if(!(i.lock>0)&&Math.abs(i.x-this.x)<29&&Math.abs(i.y-(this.y-40))<60){
     if(i.type===4&&this.cargo===3)return true;
     if(i.type===0)this.canopy=8;if(i.type===1)this.ward=3;if(i.type===2)this.hp=Math.min(this.maxHP,this.hp+35);if(i.type===3)this.swift=7;if(i.type===4)this.cargo++;
-    this.sound(540);return false;
+    if(i.type<4)this.effect(i.type===2?"hearts pink":"buff blue");this.sound(540);return false;
    }return true;});
  }
  weather(dt){
@@ -121,6 +129,7 @@ export class Game {
     this.grace=.35;return false;
    }return true;});
  }
+ effect(id){this.fx=id;this.fxTime=this.t;}
  render(c){
   const a=this.a,t=this.t,im=a.images,cam=Math.round(this.cam);
   sky(c,a,this.siege?0:this.season,t,cam);
@@ -156,10 +165,12 @@ export class Game {
   }
   for(const i of this.items){if(i.life<1.5&&Math.floor(t*10)%2)continue;
    if(i.type===4)prop(this.forge?a.ores[0]:a.bundle,i.x,23,32,i.y+16);else{c.fillStyle=['#ebc15f','#69ced8','#b65d64','#83b775'][i.type];c.fillRect(i.x-12,i.y-14,24,28);prop(a.potion,i.x,18,24,i.y+12);}}
+  drawWorldPolish(c,this);
   const row=this.sprite[!this.grounded?a.anim.jump:Math.abs(this.v)>8?a.anim.run:a.anim.idle];
   const sprite=row[this.grounded?Math.floor(this.anim)%row.length:Math.min(row.length-1,Math.floor(this.air*9))];
   c.save();c.translate(Math.round(this.x),Math.round(this.y));c.scale(-this.face*2,2);if(this.grace&&Math.floor(t*18)%2)c.globalAlpha=.55;
   c.drawImage(sprite,-40,-sprite.feet);c.restore();
+  if(this.fx && t-this.fxTime<.5)c.drawImage(a.sheets["Character effects "+this.fx][0][Math.floor((t-this.fxTime)*10)],this.x-80,this.y-128,160,128);
   if(this.stage)stageAction(c,this);
   if(this.forge&&this.useTime){c.save();c.translate(this.x+this.face*13,this.y-43);c.scale(this.face,1);c.rotate((-55+100*clamp((this.useTime-.29)/.17,0,1))*Math.PI/180);line(c,0,0,12,-22,'#aa8357',5);line(c,3,-25,19,-19,'#d5d5c4',5);c.restore();}
   if(this.canopy||this.ward){c.strokeStyle=this.ward?'#8bf4ff':'#ffe595';c.lineWidth=4;c.beginPath();c.ellipse(this.x,this.y-(this.ward?50:100),55,this.ward?60:30,0,Math.PI,this.ward?3*Math.PI:2*Math.PI);c.stroke();}
@@ -178,6 +189,7 @@ export class Game {
   if(this.hp<=20){const v=c.createRadialGradient(640,360,180,640,360,700);v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(160,8,40,'+(.4+.22*Math.sin(t*7))+')');c.fillStyle=v;c.fillRect(0,0,1280,720);}
   c.fillStyle='#13282de8';c.fillRect(18,16,332,83);
   for(const [i,f,color] of [[0,this.hp/this.maxHP,'#dc7565'],[1,this.canopy?this.canopy/8:1-this.cooldown/1.65,'#7bbcc9'],[2,this.mode==='endless'?t%45/45:this.pass?1-this.pass.remaining/95:this.siege?this.siege.progress/100:this.bank/12,'#d4ae69']]){c.fillStyle='#405157';c.fillRect(117,29+i*22,216,10);c.fillStyle=color;c.fillRect(117,29+i*22,216*f,10);}
+  c.drawImage(a.sheets.Coin[0][Math.floor(t*8)%12],890,24,24,24);text(c,String(this.profile.coins),918,44);
   text(c,'HP '+this.hp,29,40,16);text(c,this.canopy?'Canopy':'Dash',29,62,16);text(c,this.siege?Math.floor(this.siege.progress)+'%':'Bank '+this.bank,29,84,16);
   c.fillStyle='#16292fdd';c.fillRect(390,17,495,39);text(c,this.beat+'   '+(wind(t+1.5)>0?'→':'←'),405,43);
   c.fillStyle='#16292fe6';c.fillRect(492,657,296,48);text(c,'Cargo',506,688);for(let i=0;i<(this.siege?1:3);i++){c.strokeStyle='#b49a68';c.strokeRect(591+i*52,664,43,33);if(i<this.cargo)draw(c,this.pass?a.wood:this.siege?a.wrench:this.forge?a.ores[0]:a.bundle,612+i*52,695,30,29);}
