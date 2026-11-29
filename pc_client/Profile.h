@@ -17,6 +17,7 @@ struct Profile {
     QString name="Traveler",url=QString::fromLatin1(kDefaultServerUrl);
     bool audio=true,unlockAll=true;
     int coins=0,endlessBest=0,legacyChapter=0;
+    QString equippedHat="None", equippedCompanion="None";
     QStringList owned, outfit;
     std::array<ChapterRecord,4> records{};
     Profile();

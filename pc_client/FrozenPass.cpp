@@ -122,7 +122,7 @@ void FrozenPass::drawWorld(QPainter &p,const Assets &a,const Player &player,doub
         p.fillRect(Pass::fire-6,y-6,9,2,QColor("#a35437"));
     }
     prop(a.torch[int(t*9)%a.torch.size()],Pass::fire-52,55,55);
-    p.setFont(QFont("Menlo",9,QFont::Bold));p.setPen(QColor("#ffe2b5"));
+    p.setFont(QFont("Alegreya",9,QFont::Bold));p.setPen(QColor("#ffe2b5"));
     QRect fuelLabel(Pass::fire-43,y+7,86,20);
     p.fillRect(fuelLabel,QColor("#283039"));p.drawText(fuelLabel,Qt::AlignCenter,QString("Fuel %1%").arg(qRound(fuel)));
     p.fillRect(Pass::fire-36,y+27,72,8,QColor("#252e37"));
@@ -131,7 +131,7 @@ void FrozenPass::drawWorld(QPainter &p,const Assets &a,const Player &player,doub
     int signY=qRound(Pass::groundY(Pass::exit))-62;
     p.fillRect(Pass::exit-4,signY,8,53,QColor("#66554c"));
     p.fillRect(Pass::exit-55,signY-12,110,25,QColor("#433e3d"));
-    p.setFont(QFont("Menlo",10,QFont::Bold));p.setPen(QColor("#f6ebe0"));
+    p.setFont(QFont("Alegreya",10,QFont::Bold));p.setPen(QColor("#f6ebe0"));
     p.drawText(QRect(Pass::exit-55,signY-12,110,25),Qt::AlignCenter,"Fortress →");
     for (auto &q:particles) p.fillRect(qRound(q.x),qRound(q.y),3,2,q.ember?QColor("#ffb04f"):QColor("#be9670"));
     QString prompt;
@@ -158,7 +158,7 @@ void FrozenPass::drawHud(QPainter &p,double storm) const {
         frost.setColorAt(.54,Qt::transparent);frost.setColorAt(1,QColor(154,216,247,int(85+(25-warmth)*2)));
         p.fillRect(QRectF(-1,-1,2,2),frost);p.restore();
     }
-    p.setPen(Qt::white);p.setFont(QFont("Menlo",12,QFont::Bold));
+    p.setPen(Qt::white);p.setFont(QFont("Alegreya",12,QFont::Bold));
     QRect title(storm>0?458:372,20,storm>0?364:536,48);
     p.fillRect(title,QColor(24,40,53,228));
     int sec=qCeil(storm);
@@ -167,7 +167,7 @@ void FrozenPass::drawHud(QPainter &p,double storm) const {
     p.drawText(title,Qt::AlignCenter,label);
     if(storm<=0)p.drawText(QRect(1212,300,54,50),Qt::AlignCenter,"→");
     QRect box(20,152,225,39); p.fillRect(box,QColor(25,39,51,225));
-    p.setFont(QFont("Menlo",10));p.drawText(29,170,QString("Warmth  %1%").arg(qRound(warmth)));
+    p.setFont(QFont("Alegreya",10));p.drawText(29,170,QString("Warmth  %1%").arg(qRound(warmth)));
     double w=warmth*.01;
     p.fillRect(29,176,206,6,QColor("#445460"));
     p.fillRect(29,176,qRound(206*w),6,QColor(118+int(125*w),209-int(38*w),235-int(130*w)));

@@ -16,7 +16,7 @@ void HudRenderer::draw(QPainter &p,const Assets &a,const Player &s,const RainSys
     fill({65,46},a.yellow,std::min(1.,s.passTerrain?1.-run.storm/Pass::duration:run.endless?std::fmod(run.time,45.)/45.:double(s.banked)/run.stage().quota),false);
     p.drawImage(0,0,a.hud); p.restore();
 
-    p.setPen(QColor("#fff0ce")); p.setFont(QFont("Menlo",12,QFont::Bold));
+    p.setPen(QColor("#fff0ce")); p.setFont(QFont("Alegreya",12,QFont::Bold));
     p.setBrush(QColor(20,28,34,190)); p.setPen(Qt::NoPen);
     p.drawRoundedRect(QRect(47,85,50,24),6,6);
     p.drawRoundedRect(QRect(140,78,109,26),6,6);
@@ -29,7 +29,7 @@ void HudRenderer::draw(QPainter &p,const Assets &a,const Player &s,const RainSys
     double heading=rain.windAt(rain.seasonTime+1.5);
     p.save();p.translate(1220,40);p.rotate(90*(1-heading));
     p.setPen(QPen(QColor("#bed6d8"),2));p.drawLine(-13,0,13,0);p.drawLine(13,0,7,-5);p.drawLine(13,0,7,5);p.restore();
-    p.setFont(QFont("Menlo",10));
+    p.setFont(QFont("Alegreya",10));
     p.drawText(1010,71,s.passTerrain && run.storm==0?"Storm passed":rain.beatName());
     const QStringList phases={"Gathering storm","Rising storm","Final Surge"};
     QString objective=run.endless?QString("Endless  ·  Season %1").arg(1+int(run.time/45)):QString::fromUtf8(run.stage().title);
@@ -95,7 +95,7 @@ void HudRenderer::drawLowHealth(QPainter &p,double time) const {
     QRect tag(151,42,78,24);
     p.fillRect(tag,pulse>.4?QColor("#aa2339"):QColor("#4a1720"));
     p.setPen(pulse>.4?Qt::white:QColor("#ffabb2"));
-    p.setFont(QFont("Menlo",10,QFont::Bold));
+    p.setFont(QFont("Alegreya",10,QFont::Bold));
     p.drawText(tag,Qt::AlignCenter,"LOW HP");
     p.restore();
 }

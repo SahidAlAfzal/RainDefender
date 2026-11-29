@@ -279,7 +279,7 @@ void SiegeStage::drawAction(QPainter &p,const Player &player,const Assets &asset
         label=!player.carried?"Need a Wrench from Camp ←":interrupted?"Release E to regain grip":"[Hold E] Lower Drawbridge";
     if(breakBanner>0)label="Wrench Broke! Grab another Wrench at Camp ←";
     if(!label.isEmpty()){
-        p.setFont(QFont("Menlo",11,QFont::Bold));int w=p.fontMetrics().horizontalAdvance(label)+20;
+        p.setFont(QFont("Alegreya",11,QFont::Bold));int w=p.fontMetrics().horizontalAdvance(label)+20;
         QRect r(qRound(player.x)-w/2,qRound(player.feetY)-126,w,28);
         p.fillRect(r,QColor(27,26,35,230));p.setPen(QColor("#f9e5be"));p.drawText(r,Qt::AlignCenter,label);
     }

@@ -23,7 +23,7 @@ int GameWidget::direction() const {
          - int(held.contains(Qt::Key_Left)||held.contains(Qt::Key_A));
 }
 void GameWidget::resetStage() {
-    player=Player{}; items=ItemSystem{}; rain=RainSystem{};
+    dialogue=-1;travel=-1;effectStart=-10;player=Player{}; items=ItemSystem{}; rain=RainSystem{};
     player.hp=player.maxHp=profile.owned.contains("Traveler's Flask")?115:100;
     player.recharge=profile.owned.contains("Swift Boots Charm")?1.10:1.;
     stageStart=campaign.time;stageDodges=campaign.dodged;
@@ -41,11 +41,15 @@ void GameWidget::resetStage() {
         player.siegeTerrain=true;player.worldWidth=Siege::width;player.x=Siege::camp;
         player.feetY=Siege::groundY(player.x);items.items.clear();items.supplyOnly=true;
     }
-    flash=popupTime=warm=screenTime=0; held.clear();
+    petX=player.x-45;flash=popupTime=warm=screenTime=0; held.clear();
 }
 void GameWidget::keyPressEvent(QKeyEvent *e) {
     if (e->isAutoRepeat()) return;
     const int key=e->key();
+    if(dialogue>=0 || travel>=0){
+        if(key==Qt::Key_Space || key==Qt::Key_E || key==Qt::Key_Escape)advanceIntro(key==Qt::Key_Escape);
+        return;
+    }
     if(!campaign.playing()){menuKey(key);return;}
     if(key==Qt::Key_Escape){home();return;}
     if (forge.flying) return;
@@ -57,7 +61,7 @@ void GameWidget::keyPressEvent(QKeyEvent *e) {
         if (Harvest::atSupply(player.x) && player.carried<3) ++player.carried;
         if (Harvest::atBoat(player.x) && player.carried>0) loading=true;
     }
-    if (key==Qt::Key_Shift) player.dash(direction());
+    if (key==Qt::Key_Shift){player.dash(direction());if(player.dashTime>0){effect="lines";effectStart=elapsed;}}
     if (key==Qt::Key_W || key==Qt::Key_Up || key==Qt::Key_Space) player.jump();
 }
 namespace {
@@ -74,6 +78,7 @@ void GameWidget::simulate(double dt) {
     if (season==1 && campaign.endless) for (int left:puddles)
         if (player.x>=left && player.x<=left+puddleWidth) player.terrainSpeed=.6;
     if (rain.blizzard && warm==0 && !player.ward && player.canopy<=0) player.terrainSpeed=.65;
+    const int shield=player.durability;const double warmth=pass.warmth;
     const int hp=player.hp, dodged=rain.dodged, bank=player.banked;
     if (forgeUse) {forge.interact(player,campaign.stage().quota); forgeUse=false;}
     if(siegeChapter()){
@@ -119,6 +124,15 @@ void GameWidget::simulate(double dt) {
             popupX=player.x; popupTime=.9;
         }
     }
+    QString burst;
+    if(player.hp<hp)burst="blood";
+    if(items.lastPickup>=0)burst=items.lastPickup==2?"hearts pink":"buff blue";
+    if(player.hp>hp || (passChapter() && pass.warmth>warmth && elapsed-effectStart>1))burst="hearts";
+    if(passChapter() && pass.warmth==0 && elapsed-effectStart>1)burst="debuff";
+    if(player.durability>shield)burst="buff blue";
+    if(shield && !player.durability)burst="debuff black";
+    if(!burst.isEmpty()){effect=burst;effectStart=elapsed;}
+    petX+=(player.x-player.facing*52-petX)*(-std::expm1(-6*dt));
     int delivered=player.banked-bank;
     campaign.banked+=siegeChapter()?siege.delivered:delivered;
     siege.delivered=0;
@@ -143,6 +157,11 @@ void GameWidget::simulate(double dt) {
 }
 void GameWidget::keyReleaseEvent(QKeyEvent *e) {if (!e->isAutoRepeat()) {held.remove(e->key()); if (e->key()==Qt::Key_E) {pass.stoking=false; pass.chop=0; pass.chopping=-1; forge.mining=0; loading=false; loadTime=0;}}}
 void GameWidget::mousePressEvent(QMouseEvent *e) {
+    if((dialogue>=0 || travel>=0) && e->button()==Qt::LeftButton){
+        double z=std::min(width()/1280.,height()/720.);
+        QPointF pt=(e->position()-QPointF((width()-1280*z)/2,(height()-720*z)/2))/z;
+        advanceIntro(QRectF(995,615,155,65).contains(pt));return;
+    }
     if(!campaign.playing() && e->button()==Qt::LeftButton){pressedButton=buttonAt(e->position());return;}
     if(e->button()==Qt::RightButton && siegeChapter() && campaign.playing()) mouseShield=true;
 }
@@ -160,7 +179,9 @@ void GameWidget::frame() {
     // Bound collision travel even after a delayed paint or timer callback.
     for(int i=0;i<buttons.size();++i)buttons[i].glow+=(double(i==focusButton)-buttons[i].glow)*(1-std::exp(-14*dt));
     elapsed+=dt; screenTime+=dt;
-    while (dt>0 && campaign.playing()) {
+    if(travel>=0){travel+=dt;if(travel>=6)nextCard();}
+    if(dialogue>=0)reveal+=dt;
+    while (dialogue<0 && dt>0 && campaign.playing()) {
         double step=std::min(dt,1./120);
         simulate(step); dt-=step;
     }
@@ -258,7 +279,7 @@ void GameWidget::arena(QPainter &p) const {
             p.drawImage(QRect(left+40*col,Arena::ground-3,40,14),water[(int(elapsed*9)+col)%water.size()]);
     }
     auto sign=[&](int center,QString label) {
-        p.setFont(QFont("Menlo",10,QFont::Bold));
+        p.setFont(QFont("Alegreya",10,QFont::Bold));
         QRect rect(center-60,Arena::ground+14,120,26);
         p.fillRect(rect,QColor(30,27,27,220));p.setPen(QColor("#f2dfac"));p.drawText(rect,Qt::AlignCenter,label);
     };
@@ -270,13 +291,28 @@ void GameWidget::paintEvent(QPaintEvent *) {
     double scale=std::min(width()/1280.,height()/720.);
     p.translate(qRound((width()-1280*scale)/2),qRound((height()-720*scale)/2));
     p.scale(scale,scale); p.setClipRect(QRect(0,0,1280,720));
+    if(travel>=0){drawTravel(p);return;}
     p.save();
     if (flash>0 && campaign.playing()) p.translate(qRound(5*flash/.22*std::sin(elapsed*94)),qRound(3*std::cos(elapsed*100)));
     if(siegeChapter() && siege.shake>0)p.translate(qRound(5*std::sin(elapsed*90)),qRound(3*std::cos(elapsed*82)));
     p.save(); arena(p); p.restore();
     p.translate(-qRound(camera),0);
     if (campaign.playing()) {
+        auto floor=[&](double x){return forgeChapter()?Forge::groundY(x):passChapter()?Pass::groundY(x):siegeChapter()?Siege::groundY(x):double(Arena::ground);};
+        paintPet(p,profile.equippedCompanion,petX,profile.equippedCompanion=="Wisp with outline"?player.feetY:floor(petX),std::abs(player.velocity)>5,player.facing);
+        if(!campaign.endless){
+            int x=Harvest::supply;
+            if(hauling())x=player.banked>=12?Harvest::boarding:player.carried?Harvest::boat:Harvest::supply;
+            if(forgeChapter())x=player.banked>=12?Forge::balloon:player.carried?Forge::bench:2208;
+            if(passChapter()){
+                x=Pass::exit;
+                if(campaign.storm>0){x=Pass::fire;if(!player.carried){if(!pass.logs.empty())x=pass.logs.front();else for(auto tree:pass.grove)if(!tree.cut){x=tree.x;break;}}}
+            }
+            if(siegeChapter()){x=player.bridgeDown?Siege::exit:Siege::crank;if(!player.bridgeDown && !player.carried)for(int i=0;i<3;++i)if(siege.available[i]){x=Siege::toolSpots[i];break;}}
+            p.drawImage(QRect(x-24,int(floor(x)-146+4*std::sin(elapsed*3)),48,48),assets.sheets["Quest marker"][0][int(elapsed*9)%16]);
+        }
         items.draw(p,assets,campaign.chapter); player.draw(p,assets,campaign.chapter);
+        if(elapsed-effectStart<.5)p.drawImage(QRect(player.x-80,player.feetY-128,160,128),assets.sheets["Character effects "+effect][0][int((elapsed-effectStart)*10)%5]);
         if(passChapter()) pass.drawAxe(p,assets,player);
         rain.draw(p);
         if(siegeChapter())siege.drawAction(p,player,assets);
@@ -285,7 +321,7 @@ void GameWidget::paintEvent(QPaintEvent *) {
         if (hauling() && (Harvest::atSupply(player.x) || (Harvest::atBoat(player.x) && player.carried))) {
             bool tent=Harvest::atSupply(player.x);
             QRect prompt(qRound(player.x)-80,487,160,32);
-            p.setFont(QFont("Menlo",11,QFont::Bold));
+            p.setFont(QFont("Alegreya",11,QFont::Bold));
             p.fillRect(prompt,QColor(22,30,33,235)); p.setPen(QColor("#ffe6a5"));
             p.drawText(prompt,Qt::AlignCenter,tent?(player.carried==3?"Cargo full":"[E] Take Wheat"):"[E] Load Boat");
             if (!tent) {
@@ -295,7 +331,7 @@ void GameWidget::paintEvent(QPaintEvent *) {
         }
         if (popupTime>0) {
             QRect box(qRound(popupX)-90,(forgeChapter()?Forge::floorY(popupX)-192:430)+int(popupTime*30),180,28);
-            p.setFont(QFont("Menlo",11,QFont::Bold)); p.fillRect(box,QColor(25,27,32,185));
+            p.setFont(QFont("Alegreya",11,QFont::Bold)); p.fillRect(box,QColor(25,27,32,185));
             p.setPen(QColor("#ffe5a1")); p.drawText(box,Qt::AlignCenter,popup);
         }
     }
@@ -306,5 +342,6 @@ void GameWidget::paintEvent(QPaintEvent *) {
         if (!forge.flying || player.hp<=20) hud.draw(p,assets,player,rain,campaign);
         if(passChapter()) pass.drawHud(p,campaign.storm);
         if (player.hp<=20) hud.drawLowHealth(p,elapsed);
+        if(dialogue>=0)paintIntro(p);
     } else drawScreen(p);
 }

@@ -180,6 +180,6 @@ void ForgeStage::drawAction(QPainter &p,const Assets &a,const Player &player,int
     if (label.isEmpty()) return;
     QRect rect(qRound(player.x)-98,qRound(player.feetY)-132,196,30);
     p.fillRect(rect,QColor(35,29,28,230));p.setPen(QColor("#ffe4af"));
-    p.setFont(QFont("Menlo",11,QFont::Bold));p.drawText(rect,Qt::AlignCenter,label);
+    p.setFont(QFont("Alegreya",11,QFont::Bold));p.drawText(rect,Qt::AlignCenter,label);
     if (mining>0) p.fillRect(rect.left(),rect.bottom()-2,int(rect.width()*mining/Forge::mineTime),3,QColor("#eac174"));
 }

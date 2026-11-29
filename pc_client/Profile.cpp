@@ -14,7 +14,7 @@ const QList<QStringList> &Profile::catalog(){
         {"Male Hair1","Male Hair2","Male Hair3","Male Hair4","Male Hair5"},
         {"Shirt","Shirt v2","Blue Shirt v2","Green Shirt v2","orange Shirt v2","Purple Shirt v2"},
         {"Pants","Blue Pants","Green Pants","Orange Pants","Purple Pants"},
-        {"Shoes","Boots"},{"Traveler's Flask","Swift Boots Charm"}};
+        {"Shoes","Boots"},{"Traveler's Flask","Swift Boots Charm"},{"None","Chaperon","Farming Hat M","Guard Helmet","Male Blue cap","Male Green cap","Male Hat1","Male Hat10","Male Hat2","Male Hat3","Male Hat4","Male Hat5","Male Hat6","Male Hat7","Male Hat8","Male Hat9","Male Mining Helmet","Male Orange cap","Male Purple cap","Male Red cap","Male Santa hat","Pumpkin hat","Viking Helmet with horns","Viking Helmet"},{"None","GandalfHardcore doggy sheet 2","GandalfHardcore doggy sheet 3","GandalfHardcore doggy sheet 4","GandalfHardcore doggy sheet 5","GandalfHardcore doggy sheet","GandalfHardcore fat cat","GandalfHardcore fox","Wisp with outline"}};
     return items;
 }
 Profile::Profile(){for(int c=0;c<5;++c)outfit<<catalog()[c][0];}
@@ -54,7 +54,7 @@ bool Profile::save() const{
     for(auto r:records)results.append(QJsonObject{{"stars",r.stars},{"bestScore",r.score},{"bestSeconds",r.seconds}});
     QJsonObject data{{"playerName",name},{"serverUrl",url},{"audio",audio},{"unlockAll",unlockAll},{"coins",coins},
         {"endlessBest",endlessBest},{"legacyChapter",legacyChapter},{"owned",QJsonArray::fromStringList(owned)},
-        {"outfit",QJsonArray::fromStringList(outfit)},{"chapters",results}};
+        {"equippedHat",equippedHat},{"equippedCompanion",equippedCompanion},{"outfit",QJsonArray::fromStringList(outfit)},{"chapters",results}};
     QSaveFile f(savePath);
     auto bytes=QJsonDocument(data).toJson();return f.open(QIODevice::WriteOnly)&&f.write(bytes)==bytes.size()&&f.commit();
 }
@@ -72,6 +72,11 @@ void Profile::load(){
     audio=o["audio"].toBool(true);unlockAll=true;coins=std::max(0,o["coins"].toInt());
     endlessBest=std::max(0,o["endlessBest"].toInt());legacyChapter=std::clamp(o["legacyChapter"].toInt(),0,3);
     for(auto v:o["owned"].toArray())owned<<v.toString();
+    for(int c:{6,7}){
+        QString id=o[c==6?"equippedHat":"equippedCompanion"].toString("None");
+        int i=catalog()[c].indexOf(id);
+        if(i>=0 && owns(c,i))(c==6?equippedHat:equippedCompanion)=id;
+    }
     auto saved=o["outfit"].toArray();
     for(int c=0;c<std::min(5,int(saved.size()));++c){
         int i=catalog()[c].indexOf(saved[c].toString());if(i>=0&&owns(c,i))outfit[c]=saved[c].toString();

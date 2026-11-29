@@ -24,6 +24,14 @@ protected:
     void mouseReleaseEvent(QMouseEvent *) override;
     void focusOutEvent(QFocusEvent *) override;
 private:
+    int dialogue=-1;
+    double reveal=0, travel=-1, petX=0, effectStart=-10;
+    QString effect;
+    void advanceIntro(bool skip);
+    void paintIntro(QPainter &p) const;
+    void paintPet(QPainter &p,QString id,double x,double y,bool moving,int facing) const;
+    void drawTravel(QPainter &p) const;
+    void nextCard();
     Assets assets;
     Player player;
     RainSystem rain;

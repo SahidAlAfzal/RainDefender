@@ -265,5 +265,3557 @@
       "width": 6,
       "height": 8
     }
+  },
+  "hat_layers": {
+    "GandalfHardcore 41x Hats/Female Hat/Bunny ears1.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Bunny ears1.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Bunny ears2.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Bunny ears2.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Bunny ears3.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Bunny ears3.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Bunny ears4.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Bunny ears4.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Bunny ears5.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Bunny ears5.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Farming Hat F.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Farming Hat F.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Blue cap.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Blue cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Green cap.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Green cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Hat1.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Hat1.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Hat2.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Hat2.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Hat3.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Hat3.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Hat4.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Hat4.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Hat5.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Hat5.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Mining Helmet.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Mining Helmet.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Orange cap.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Orange cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Purple cap.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Purple cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Red cap.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Red cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Female Santa hat.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Female Santa hat.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Headdress.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Headdress.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Female Hat/Witch hat.png": {
+      "path": "GandalfHardcore 41x Hats/Female Hat/Witch hat.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Chaperon.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Chaperon.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Farming Hat M.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Farming Hat M.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Guard Helmet.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Guard Helmet.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Blue cap.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Blue cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Green cap.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Green cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat1.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat1.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat10.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat10.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat2.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat2.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat3.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat3.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat4.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat4.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat5.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat5.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat6.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat6.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat7.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat7.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat8.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat8.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Hat9.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Hat9.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Mining Helmet.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Mining Helmet.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Orange cap.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Orange cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Purple cap.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Purple cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Red cap.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Red cap.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Male Santa hat.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Male Santa hat.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Pumpkin hat.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Pumpkin hat.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Viking Helmet with horns.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Viking Helmet with horns.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    "GandalfHardcore 41x Hats/Male Hat/Viking Helmet.png": {
+      "path": "GandalfHardcore 41x Hats/Male Hat/Viking Helmet.png",
+      "sheet_width": 800,
+      "sheet_height": 448,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 10,
+      "rows": 7,
+      "occupied_columns": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ]
+    }
+  },
+  "pack_artwork": {
+    "DONT FORGET TO RATE": {
+      "path": "GandalfHardcore character effects/DONT FORGET TO RATE.png",
+      "sheet_width": 736,
+      "sheet_height": 488,
+      "frame_width": 736,
+      "frame_height": 488,
+      "columns": 1,
+      "rows": 1,
+      "occupied_columns": [
+        [
+          0
+        ]
+      ]
+    }
+  },
+  "polish_sheets": {
+    "GandalfHardcore Wisp": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore Wisp.png",
+      "sheet_width": 160,
+      "sheet_height": 32,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 5,
+      "rows": 1,
+      "animation_rows": {
+        "float": 0
+      },
+      "frames_per_row": [
+        5
+      ]
+    },
+    "GandalfHardcore doggy backpack": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore doggy backpack.png",
+      "sheet_width": 192,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 6,
+      "rows": 2,
+      "animation_rows": {
+        "idle": 0,
+        "walk_run": 1
+      },
+      "frames_per_row": [
+        5,
+        6
+      ]
+    },
+    "GandalfHardcore doggy hat": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore doggy hat.png",
+      "sheet_width": 192,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 6,
+      "rows": 2,
+      "animation_rows": {
+        "idle": 0,
+        "walk_run": 1
+      },
+      "frames_per_row": [
+        5,
+        6
+      ]
+    },
+    "GandalfHardcore doggy sheet 2": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore doggy sheet 2.png",
+      "sheet_width": 192,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 6,
+      "rows": 2,
+      "animation_rows": {
+        "idle": 0,
+        "walk_run": 1
+      },
+      "frames_per_row": [
+        5,
+        6
+      ]
+    },
+    "GandalfHardcore doggy sheet 3": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore doggy sheet 3.png",
+      "sheet_width": 192,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 6,
+      "rows": 2,
+      "animation_rows": {
+        "idle": 0,
+        "walk_run": 1
+      },
+      "frames_per_row": [
+        5,
+        6
+      ]
+    },
+    "GandalfHardcore doggy sheet 4": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore doggy sheet 4.png",
+      "sheet_width": 192,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 6,
+      "rows": 2,
+      "animation_rows": {
+        "idle": 0,
+        "walk_run": 1
+      },
+      "frames_per_row": [
+        5,
+        6
+      ]
+    },
+    "GandalfHardcore doggy sheet 5": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore doggy sheet 5.png",
+      "sheet_width": 192,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 6,
+      "rows": 2,
+      "animation_rows": {
+        "idle": 0,
+        "walk_run": 1
+      },
+      "frames_per_row": [
+        5,
+        6
+      ]
+    },
+    "GandalfHardcore doggy sheet": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore doggy sheet.png",
+      "sheet_width": 192,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 6,
+      "rows": 2,
+      "animation_rows": {
+        "idle": 0,
+        "walk_run": 1
+      },
+      "frames_per_row": [
+        5,
+        6
+      ]
+    },
+    "GandalfHardcore fat cat": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore fat cat.png",
+      "sheet_width": 192,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 6,
+      "rows": 2,
+      "animation_rows": {
+        "idle": 0,
+        "walk_run": 1
+      },
+      "frames_per_row": [
+        6,
+        6
+      ]
+    },
+    "GandalfHardcore fox": {
+      "path": "GandalfHardcore Pet companion/GandalfHardcore fox.png",
+      "sheet_width": 192,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 6,
+      "rows": 2,
+      "animation_rows": {
+        "idle": 0,
+        "walk_run": 1
+      },
+      "frames_per_row": [
+        5,
+        6
+      ]
+    },
+    "Wisp with outline": {
+      "path": "GandalfHardcore Pet companion/Wisp with outline.png",
+      "sheet_width": 160,
+      "sheet_height": 32,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 5,
+      "rows": 1,
+      "animation_rows": {
+        "float": 0
+      },
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects blood blue": {
+      "path": "GandalfHardcore character effects/Character effects blood blue.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects blood green": {
+      "path": "GandalfHardcore character effects/Character effects blood green.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects blood": {
+      "path": "GandalfHardcore character effects/Character effects blood.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects buff blue": {
+      "path": "GandalfHardcore character effects/Character effects buff blue.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects buff red": {
+      "path": "GandalfHardcore character effects/Character effects buff red.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects buff": {
+      "path": "GandalfHardcore character effects/Character effects buff.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects curved blue": {
+      "path": "GandalfHardcore character effects/Character effects curved blue.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects curved lines": {
+      "path": "GandalfHardcore character effects/Character effects curved lines.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects curved orange": {
+      "path": "GandalfHardcore character effects/Character effects curved orange.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects debuff black": {
+      "path": "GandalfHardcore character effects/Character effects debuff black.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects debuff gray brown": {
+      "path": "GandalfHardcore character effects/Character effects debuff gray brown.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects debuff": {
+      "path": "GandalfHardcore character effects/Character effects debuff.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects hearts blue": {
+      "path": "GandalfHardcore character effects/Character effects hearts blue.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects hearts pink": {
+      "path": "GandalfHardcore character effects/Character effects hearts pink.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects hearts": {
+      "path": "GandalfHardcore character effects/Character effects hearts.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects lines green": {
+      "path": "GandalfHardcore character effects/Character effects lines green.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects lines yellow": {
+      "path": "GandalfHardcore character effects/Character effects lines yellow.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects lines": {
+      "path": "GandalfHardcore character effects/Character effects lines.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects stars blue": {
+      "path": "GandalfHardcore character effects/Character effects stars blue.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects stars pink": {
+      "path": "GandalfHardcore character effects/Character effects stars pink.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects stars teal": {
+      "path": "GandalfHardcore character effects/Character effects stars teal.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects stars v2": {
+      "path": "GandalfHardcore character effects/Character effects stars v2.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects stars white": {
+      "path": "GandalfHardcore character effects/Character effects stars white.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Character effects stars": {
+      "path": "GandalfHardcore character effects/Character effects stars.png",
+      "sheet_width": 400,
+      "sheet_height": 64,
+      "frame_width": 80,
+      "frame_height": 64,
+      "columns": 5,
+      "rows": 1,
+      "frames_per_row": [
+        5
+      ]
+    },
+    "Coin": {
+      "path": "GandalfHardcore Emojis and Icons/Coin.png",
+      "sheet_width": 192,
+      "sheet_height": 16,
+      "frame_width": 16,
+      "frame_height": 16,
+      "columns": 12,
+      "rows": 1,
+      "frames_per_row": [
+        12
+      ]
+    },
+    "GandalfHardcore Emoji": {
+      "path": "GandalfHardcore Emojis and Icons/GandalfHardcore Emoji.png",
+      "sheet_width": 304,
+      "sheet_height": 240,
+      "frame_width": 16,
+      "frame_height": 16,
+      "columns": 19,
+      "rows": 15,
+      "frames_per_row": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ]
+    },
+    "Quest marker": {
+      "path": "GandalfHardcore Emojis and Icons/Quest marker.png",
+      "sheet_width": 512,
+      "sheet_height": 64,
+      "frame_width": 32,
+      "frame_height": 32,
+      "columns": 16,
+      "rows": 2,
+      "frames_per_row": [
+        16,
+        16
+      ]
+    }
   }
 }

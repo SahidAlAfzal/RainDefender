@@ -1,6 +1,8 @@
 #include "Assets.h"
 #include "Profile.h"
 #include <QPixmap>
+#include <QFontDatabase>
+#include <QApplication>
 #include "ForgeTerrain.h"
 #include "PassTerrain.h"
 #include "SiegeTerrain.h"
@@ -33,6 +35,10 @@ Assets::Assets() {
     if (assetDirectory.isEmpty())
         throw std::runtime_error("Could not find asset_manifest.json beside the app or in development asset paths");
     const QDir root(assetDirectory);
+    for(auto file:{"Almendra-Bold.ttf","Alegreya-Medium.ttf","Alegreya-Bold.ttf"})
+        QFontDatabase::addApplicationFont(root.filePath(QString("fonts/")+file));
+    for(auto name:{"Almendra","Alegreya"})QFont::insertSubstitution(name,"Georgia");
+    QApplication::setFont(QFont("Alegreya"));
     QFile file(root.filePath("asset_manifest.json"));
     if (!file.open(QIODevice::ReadOnly)) throw std::runtime_error(file.errorString().toStdString());
     const auto manifest = QJsonDocument::fromJson(file.readAll()).object();
@@ -41,7 +47,13 @@ Assets::Assets() {
         if (image.isNull()) throw std::runtime_error(("Cannot load " + root.filePath(path)).toStdString());
         return image.convertToFormat(QImage::Format_ARGB32);
     };
-    const auto specs = manifest["sheets"].toObject();
+    for(auto v:manifest["hat_layers"].toObject()){
+        QString path=v.toObject()["path"].toString();
+        if(path.contains("/Male Hat/"))layers.insert(QFileInfo(path).baseName(),load(path));
+    }
+    auto specs = manifest["sheets"].toObject();
+    const auto polish=manifest["polish_sheets"].toObject();
+    for(auto it=polish.begin();it!=polish.end();++it)specs.insert(it.key(),it.value());
     for (auto it = specs.begin(); it != specs.end(); ++it) {
         auto s = it.value().toObject();
         QImage image = load(s["path"].toString());
@@ -255,6 +267,7 @@ Assets::Assets() {
 Assets::Grid Assets::composite(const QStringList &outfit) const{
     QPixmap sheet(800,448);sheet.fill(Qt::transparent);QPainter painter(&sheet);
     for(int category:{0,3,2,4,1})painter.drawImage(0,0,layers.value(outfit[category]));
+    if(outfit.size()>5 && outfit[5]!="None")painter.drawImage(0,0,layers.value(outfit[5]));
     painter.end();const auto image=sheet.toImage();
     auto grid=sheets.value("p1");
     for(int r=0;r<grid.size();++r)for(int c=0;c<grid[r].size();++c)grid[r][c]=image.copy(c*80,r*64,80,64);
