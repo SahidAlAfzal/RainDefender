@@ -1,3 +1,4 @@
+import {AudioManager} from "./audio.js";
 import './style.css';
 import {assets} from './assets.js';
 import {load,reward} from './save.js';
@@ -9,11 +10,10 @@ let game,ui,audio;
 const pointers=new Map(),keyboard=new Set(),taps=new Set(),p=load();
 function clear(){pointers.clear();keyboard.clear();taps.clear();for(const b of controls.querySelectorAll('button'))b.classList.remove('held');}
 function showControls(on){controls.querySelector('[data-key="shield"]').hidden=!(on&&game?.siege);controls.hidden=pause.hidden=!on;clear();}
-function sound(hz){if(!p.audio||!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=hz;g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.08);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.08);}
+const sound=id=>audio?.play(id);
 function suspend(){if(ui?.page!=="game"||!game||game.ended||game.paused)return;game.paused=true;showControls(false);ui.pause();}
 pause.onclick=suspend;
 document.querySelector('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}};
-document.addEventListener('pointerdown',()=>{if(p.audio&&window.AudioContext){audio??=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{});}});
 const keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',ArrowUp:'jump',KeyW:'jump',ShiftLeft:'dash',ShiftRight:'dash',KeyE:'use',KeyF:'shield'};
 addEventListener('keydown',e=>{if(ui?.page!=='game')return;if(e.code==='Escape'){suspend();return;}if(keyMap[e.code]){e.preventDefault();if(!e.repeat)taps.add(keyMap[e.code]);keyboard.add(keyMap[e.code]);}});
 addEventListener('keyup',e=>keyboard.delete(keyMap[e.code]));
@@ -26,9 +26,14 @@ matchMedia('(orientation:portrait)').addEventListener('change',e=>{if(e.matches)
 async function boot(){
  await Promise.all(['700 16px Almendra','500 16px Alegreya','700 16px Alegreya'].map(font=>document.fonts.load(font)));
  await document.fonts.ready;
- const a=await assets();let last=performance.now();
+ const a=await assets();audio=new AudioManager(a.audio,p);
+ document.addEventListener("click",e=>{if(e.target.closest("button")&&!e.target.closest("#controls"))sound("ui_click");},true);let last=performance.now();
  ui=new UI(a,p,(i,mode)=>{game=new Game(a,p,i,mode,(g,won)=>{showControls(false);ui.result(g,won,reward(p,g,won));},sound);if(mode==="story"){showControls(false);ui.dialogue(game,i,()=>{ui.page="game";document.querySelector("#ui").hidden=true;showControls(true);});}else showControls(true);},()=>{game.paused=false;showControls(true);},()=>{game=null;showControls(false);});
+ ui.sound=sound;
  function frame(now){let dt=Math.min(.08,(now-last)/1000);last=now;
+  const mission=['dialogue','travel','game','result','pause','story'].includes(ui.page);
+  const chapter=ui.page==='story'?ui.storyChapter:game?.chapter;
+  audio.update(!mission?'menu':chapter===3?'siege':chapter>0?'frontier':'survival',dt);
   if(ui.page==='dialogue'){game.render(ctx);ui.reveal(dt);}
   else if(ui.page==='travel'){ui.travelFrame(ctx,dt);}
   else if(game&&['game','pause','result'].includes(ui.page)){

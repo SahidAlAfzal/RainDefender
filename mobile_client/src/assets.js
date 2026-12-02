@@ -53,7 +53,7 @@ export async function assets(){
  for(const [y,row] of ['          ###','         ##    #','        ##    ##','        ##   ###','        ### ###','         #####','        #####','       ###','      ###','     ###','    ###','   ###','  ###',' ###',' ###','  #'].entries()){
   for(let x=0;x<row.length;x++)if(row[x]==='#'){wc.fillStyle=row[x-1]==='#'?'#96a4ab':'#e2e4d5';wc.fillRect(x,y,1,1);}
  }
- return {images,sheets,winterTent,axe,wrench,cooking,pine:tint(pine,'grayscale(.8) brightness(1.35)'),wood:cut(images.Decor,200,74,48,23),
+ return {audio:manifest.audio,riverBush:cut(images.Decor,0,448,64,32),images,sheets,winterTent,axe,wrench,cooking,pine:tint(pine,'grayscale(.8) brightness(1.35)'),wood:cut(images.Decor,200,74,48,23),
   siegeTent:tint(images['Large Tent'],'grayscale(.6) brightness(.65)'),trees:['Tree1','Tree2','Tree3','Tree4','Birch2'].map(k=>tint(images[k],'saturate(.5) brightness(.5)')),
   crate:cut(images.Decor,0,0,32,32),garden:cut(images['Garden Decorations'],128,16,32,112),house:cut(images['House Tiles'],0,0,224,224),skies:skies.map(keys=>keys.map(k=>images[k])),composite,anim:manifest.sheets.p1.animation_rows,
   grass:cut(images['Tall Grass'],0,0,32,32),bundle:cut(sheets.wheat[0][7],2,16,12,15),potion,

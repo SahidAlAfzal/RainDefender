@@ -47,6 +47,7 @@ void ForgeStage::drawWorld(QPainter &p,const Assets &a,const Player &player,doub
     auto prop=[&](const QImage &img,int center,int bottom,int w,int h) {
         p.drawImage(QRect(center-w/2,bottom-h,w,h),img);
     };
+    prop(a.sawmill[int(t*8)%6],1670,Forge::floorY(1670),66,63);
     for (int x:{620,1510,1970}) prop(a.willow,x,Forge::floorY(x),234,202);
     for (int x:{862,1410,1820}) prop(a.birch,x,Forge::floorY(x),90,148);
     for (int x:{232,717,990,1435,1856,2000}) prop(a.shrub,x,Forge::floorY(x),62,32);
@@ -86,7 +87,7 @@ void ForgeStage::drawWorld(QPainter &p,const Assets &a,const Player &player,doub
         beam({x,roof+40},{x+(x<2200?30:-30),roof+9},8);
     }
     beam({left,roof+7},{right,roof+7},14);
-    prop(a.torch[int(t*9)%a.torch.size()],left+94,roof+90,48,48);
+    prop(a.torch[int(t*9)%a.torch.size()],left+94,Forge::floorY(left+94),48,48);
     for (int i=0;i<int(Forge::veins.size());++i) {
         auto v=Forge::veins[i];
         int dx=i==struckVein && shudder>0?(int(shudder*60)%2?2:-2):0;

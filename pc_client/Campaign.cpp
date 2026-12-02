@@ -24,7 +24,7 @@ void Campaign::tick(double dt,int hp,int deposits,double x) {
     if (!playing()) return;
     time+=dt;
     if (hp<=0) {screen=Screen::GameOver; return;}
-    if (endless) {chapter=int(time/45)%3; return;}
+    if (endless) {return;}
     if (chapter==2) {
         storm=std::max(0.,storm-dt);
         if (storm==0 && x>=Pass::exit) screen=Screen::StageClear;

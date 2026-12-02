@@ -37,6 +37,7 @@ Reward Profile::clear(int c,double t,int hp,int maxHp,int d){
     r.stars=t<=fast[c] && hp*4>=maxHp*3?3:t<=fast[c]*1.65 && hp*2>=maxHp?2:1;
     r.timeBonus=std::max(0,int(2*fast[c]-t))*5;r.hpBonus=hp*5;r.dodges=d;
     r.coins=std::max(0,payout[r.stars]-payout[record.stars])+(record.stars?20:0);
+    r.coins=qRound(r.coins*(difficulty==0?.8:difficulty==2?1.35:1.));
     coins+=r.coins;record.stars=std::max(record.stars,r.stars);
     record.score=std::max(record.score,r.score());
     if(!record.seconds || t<record.seconds)record.seconds=t;
@@ -54,7 +55,7 @@ bool Profile::save() const{
     for(auto r:records)results.append(QJsonObject{{"stars",r.stars},{"bestScore",r.score},{"bestSeconds",r.seconds}});
     QJsonObject data{{"playerName",name},{"serverUrl",url},{"audio",audio},{"unlockAll",unlockAll},{"coins",coins},
         {"endlessBest",endlessBest},{"legacyChapter",legacyChapter},{"owned",QJsonArray::fromStringList(owned)},
-        {"equippedHat",equippedHat},{"equippedCompanion",equippedCompanion},{"outfit",QJsonArray::fromStringList(outfit)},{"chapters",results}};
+        {"difficulty",difficulty},{"equippedHat",equippedHat},{"equippedCompanion",equippedCompanion},{"outfit",QJsonArray::fromStringList(outfit)},{"chapters",results}};
     QSaveFile f(savePath);
     auto bytes=QJsonDocument(data).toJson();return f.open(QIODevice::WriteOnly)&&f.write(bytes)==bytes.size()&&f.commit();
 }
@@ -68,6 +69,7 @@ void Profile::load(){
     }
     if(!f.open(QIODevice::ReadOnly))return;
     auto o=QJsonDocument::fromJson(f.readAll()).object();
+    difficulty=std::clamp(o["difficulty"].toInt(1),0,2);
     name=o["playerName"].toString(name);url=o["serverUrl"].toString(url);
     audio=o["audio"].toBool(true);unlockAll=true;coins=std::max(0,o["coins"].toInt());
     endlessBest=std::max(0,o["endlessBest"].toInt());legacyChapter=std::clamp(o["legacyChapter"].toInt(),0,3);

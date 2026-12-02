@@ -47,27 +47,27 @@ export class FrozenPass{
  tick(g,dt,k){
   this.remaining=Math.max(0,95-g.t);
   if(this.remaining)this.fuel=Math.max(0,this.fuel-dt*100/30);
-  const delta=this.sheltered(g)?22:this.remaining?-2.8:2.8;
+  const delta=this.sheltered(g)?22:this.remaining?-2.8*g.hazard:2.8;
   this.warmth=clamp(this.warmth+dt*delta,0,100);
   if(this.warmth===0){this.cold+=dt*6;const loss=Math.floor(this.cold);g.hp=Math.max(0,g.hp-loss);this.cold-=loss;}else this.cold=0;
   const action=k.use?this.context(g):'';
   if(action==='STOKE'&&!g.lastUse){
    const n=Math.min(g.cargo,Math.ceil((100-this.fuel)/35));g.cargo-=n;g.bank+=n;
-   this.fuel=Math.min(100,this.fuel+n*35);g.burst(300,580,'#ffc577');g.sound(440);
+   this.fuel=Math.min(100,this.fuel+n*35);g.burst(300,580,'#ffc577');g.sound("deposit");
   }else if(action==='TAKE LOG'){
-   const i=this.logs.findIndex(x=>close(x,g.x,35));g.burst(this.logs[i],g.y-12,'#b8956a');this.logs.splice(i,1);g.cargo++;
+   const i=this.logs.findIndex(x=>close(x,g.x,35));g.burst(this.logs[i],g.y-12,'#b8956a');this.logs.splice(i,1);g.cargo++;g.sound("pickup");
   }
   const tree=action==='CHOP PINE'&&Math.abs(g.v)<=25?this.trees.find(t=>!t.cut&&close(t.x,g.x,38.01)):null;
   if(tree!==this.target||!tree)this.chop=0;this.target=tree;
   if(tree){
    g.face=g.x<=tree.x?1:-1;const before=this.chop;this.chop+=dt;
-   for(const hit of [.36,.87])if(before<hit&&this.chop>=hit){g.burst(tree.x,g.y-41,'#d4b989');g.sound(170);}
-   if(this.chop>=1.1){tree.cut=true;for(let i=0;i<g.cargo;i++)this.logs.push(tree.x+(i?20:-20));g.cargo=3;this.target=null;this.chop=0;}
+   for(const hit of [.36,.87])if(before<hit&&this.chop>=hit){g.burst(tree.x,g.y-41,'#d4b989');g.sound("work");}
+   if(this.chop>=1.1){tree.cut=true;for(let i=0;i<g.cargo;i++)this.logs.push(tree.x+(i?20:-20));g.cargo=3;g.sound("pickup");this.target=null;this.chop=0;}
   }
  }
 }
 export class Siege{
- width=2820;start=165;ground=siegeGround;durability=5;guard=false;progress=0;broken=0;heal=0;
+ width=2820;start=165;ground=siegeGround;durability=5;guard=false;progress=0;broken=0;
  tools=[true,true,true];cranking=false;interrupted=false;banner=0;shake=0;gate=0;
  strikeIn=9;warning=-1;bolt=0;targetX=0;arrows=[];
  towers=[[2345,364,3],[2465,291,5]].map(([x,y,next])=>({x,y,next,draw:0,release:0}));
@@ -78,49 +78,50 @@ export class Siege{
   if(!g.grounded)return '';
   const tool=spots.findIndex((x,i)=>this.tools[i]&&close(g.x,x,49));
   if(!g.cargo&&tool>=0)return tool===1?'WRENCH + REPAIR':'WRENCH';
-  if(close(g.x,314,49))return 'REPAIR';
+  if(tent(g.x)||close(g.x,314,49))return 'REPAIR';
   if(close(g.x,2040,49)&&this.progress<100)return g.cargo?'CRANK':'NEED WRENCH';
   return '';
  }
+ get shieldRaised(){return this.durability>0 && (this.guard||this.cranking);}
  damageShield(g,cost){
   this.durability=Math.max(0,this.durability-cost);g.burst(g.x+14*g.face,g.y-51,'#fff2c7');
-  if(!this.durability){this.guard=false;g.burst(g.x,g.y-46,'#af7950');}
+  g.sound(this.durability?"shield_block":"shield_break");if(!this.durability){this.guard=false;g.burst(g.x,g.y-46,'#af7950');}
  }
  tick(g,dt,k){
   this.shake=Math.max(0,this.shake-dt);this.banner=Math.max(0,this.banner-dt);this.bolt=Math.max(0,this.bolt-dt);
   if(!k.use)this.interrupted=false;
-  if(g.grounded&&tent(g.x)&&close(g.x,165,49)){this.heal+=dt*12;const n=Math.floor(this.heal);g.hp=Math.min(g.maxHP,g.hp+n);this.heal-=n;}
   if(k.use&&!g.lastUse&&g.grounded){
-   if(close(g.x,314,49)){this.durability=5;g.burst(314,566,'#ffdb94');}
+   if(tent(g.x)||close(g.x,314,49)){this.durability=5;g.sound("work");g.burst(g.x,g.y-55,'#ffdb94');}
    const i=spots.findIndex((x,i)=>this.tools[i]&&close(x,g.x,49));
-   if(!g.cargo&&i>=0){this.tools[i]=false;g.cargo=1;}
+   if(!g.cargo&&i>=0){this.tools[i]=false;g.cargo=1;g.sound("pickup");}
   }
   this.cranking=k.use&&!this.interrupted&&this.context(g)==='CRANK';
   if(this.progress<100){this.lightning(g,dt);this.archers(g,dt);}
   if(this.cranking&&g.hp>0){
+   if(g.t>=(this.workAt??0)){g.sound("work");this.workAt=g.t+.5;}
    const limit=[33,66,100][this.broken];this.progress=Math.min(limit,this.progress+10*dt);
    if(this.progress===limit){g.cargo=0;g.bank++;this.cranking=false;this.shake=.34;g.burst(2040,530,'#fffbd2');
-    if(limit<100){this.broken++;this.banner=4;g.sound(750);}else{this.arrows=[];this.warning=-1;g.sound(85);}
+    if(limit<100){this.broken++;this.banner=4;g.sound("wrench-snap");}else{this.arrows=[];this.warning=-1;g.sound("bridge-lock");}
    }
   }
   if(this.progress===100)this.gate=Math.min(1,this.gate+dt*.8);
  }
  lightning(g,dt){
   if(this.warning<0){
-   this.strikeIn-=dt;if(this.strikeIn<=0&&!this.sheltered(g)){this.targetX=clamp(g.x+random(-28,28),310,2090);this.warning=0;}
+   this.strikeIn-=dt*g.hazard;if(this.strikeIn<=0&&!this.sheltered(g)){this.targetX=clamp(g.x+random(-28,28),310,2090);this.warning=0;}
    return;
   }
   this.warning+=dt;if(this.warning+1e-9<4)return;
   this.warning=-1;this.bolt=.23;this.shake=.24;this.strikeIn=random(7,11);g.burst(this.targetX,this.ground(this.targetX),'#fff2aa');
   if(!this.sheltered(g)&&close(g.x,this.targetX,62.01)){
-   g.hp=Math.max(0,g.hp-(this.guard?15:38));if(this.guard)this.damageShield(g,2);
+   g.hp=Math.max(0,g.hp-Math.round((this.guard?15:38)*g.hazard));if(this.guard)this.damageShield(g,2);
   }
  }
  archers(g,dt){
   for(const t of this.towers){
-   t.release=Math.max(0,t.release-dt);t.next-=dt;if(t.next>0)continue;
+   t.release=Math.max(0,t.release-dt);t.next-=dt*g.hazard;if(t.next>0)continue;
    t.draw+=dt;if(t.draw<.72)continue;t.draw=0;t.release=.24;
-   const dx=g.x-t.x,dist=Math.abs(dx),flight=Math.max(.3,dist/610),vx=dx/flight,vy=(g.y-44-t.y)/flight-62.5*flight;
+   const dx=g.x-t.x,dist=Math.abs(dx),flight=Math.max(.3,dist/(610*g.hazard)),vx=dx/flight,vy=(g.y-44-t.y)/flight-62.5*flight;
    const spread=dist>1000?18:dist>500?10:2.5,angle=random(-spread,spread)*Math.PI/180;
    this.arrows.push({x:t.x,y:t.y,vx:vx*Math.cos(angle)-vy*Math.sin(angle),vy:vx*Math.sin(angle)+vy*Math.cos(angle),damage:dist>1000?10:dist>500?15:24});
    t.next=dist>1000?random(6,10):dist>500?random(2,3):random(.85,1.55);
@@ -130,9 +131,9 @@ export class Siege{
    if(this.cover(x,y,a.x,a.y)||a.x<0||a.x>2820||a.y>this.ground(a.x))return false;
    if(crates.some(cx=>close(a.x,cx,24)&&a.y>=this.ground(cx)-38))return false;
    if(close(g.x,a.x,22)&&a.y>=g.y-84&&a.y<=g.y){
-    if((this.guard||this.cranking)&&this.durability)this.damageShield(g,1);
+    if(this.shieldRaised)this.damageShield(g,1);
     else if(g.ward&&!this.cranking)g.ward--;
-    else{g.hp=Math.max(0,g.hp-a.damage);if(this.cranking){this.cranking=false;this.interrupted=true;}}
+    else{g.hp=Math.max(0,g.hp-Math.round(a.damage*g.hazard));if(this.cranking){this.cranking=false;this.interrupted=true;}}
     return false;
    }return true;
   });

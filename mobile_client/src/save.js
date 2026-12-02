@@ -7,7 +7,7 @@ function defaultServerUrl(){
  return !Capacitor.isNativePlatform() && /^https?:$/.test(location.protocol)?location.origin:'';
 }
 const key='rain.defender.mobile.v1';
-export const fresh=()=>({name:'Traveler',url:defaultServerUrl(),audio:true,coins:0,endlessBest:0,owned:[],equippedHat:'None',equippedCompanion:'None',outfit:catalog.slice(0,5).map(a=>a[0]),records:Array.from({length:4},()=>({stars:0,score:0,time:0}))});
+export const fresh=()=>({name:'Traveler',difficulty:'Medium',url:defaultServerUrl(),audio:true,coins:0,endlessBest:0,owned:[],equippedHat:'None',equippedCompanion:'None',outfit:catalog.slice(0,5).map(a=>a[0]),records:Array.from({length:4},()=>({stars:0,score:0,time:0}))});
 export function load(){try{const p={...fresh(),...JSON.parse(localStorage.getItem(key))};p.unlockAll=true;p.url=normalizeUrl(p.url);return p;}catch{const p=fresh();p.unlockAll=true;return p;}}
 export const store=p=>localStorage.setItem(key,JSON.stringify(p));
 export const owns=(p,c,i)=>!price(c,i)||p.owned.includes(catalog[c][i]);
@@ -22,5 +22,6 @@ export function reward(p,g,won){
   coins=Math.max(0,pay[stars]-pay[r.stars])+(r.stars?20:0);
   r.score=Math.max(r.score,points);r.stars=Math.max(r.stars,stars);r.time=Math.min(r.time||Infinity,g.t);
  }
+ if(won && g.mode==="story")coins=Math.round(coins*({Easy:.8,Medium:1,Hard:1.35}[p.difficulty]??1));
  p.coins+=coins;store(p);return {stars,points,coins};
 }

@@ -7,7 +7,7 @@
 #include <QDateTime>
 
 void GameWidget::setupMenu(){
-    profile.load();assets.equip(profile.outfit+QStringList{profile.equippedHat});setMouseTracking(true);
+    audio.load(assets.rootDir,assets.audio);profile.load();assets.equip(profile.outfit+QStringList{profile.equippedHat});setMouseTracking(true);
     QPixmap tip(24,24);tip.fill(Qt::transparent);QPainter pen(&tip);
     pen.setPen(QPen(QColor("#211c23"),2));pen.setBrush(QColor("#f4c979"));
     pen.drawPolygon(QPolygon{{1,1},{2,20},{7,15},{12,22},{16,19},{11,13},{20,12}});
@@ -35,7 +35,8 @@ void GameWidget::configureNetwork(){
 void GameWidget::saveProfile(){
     if(!profile.save())notice="Could not write save_data.json";
     configureNetwork();
-    wrenchSnap.setMuted(!profile.audio);bridgeThud.setMuted(!profile.audio);
+    bool mission=campaign.playing() || campaign.screen==Screen::StoryCard || campaign.screen==Screen::StageClear;
+    audio.select(!mission?"menu":campaign.endless || campaign.chapter==0?"survival":campaign.chapter==3?"siege":"frontier",profile.audio);
 }
 void GameWidget::launch(int chapter){
     campaign.start(chapter<0);if(chapter>=0)campaign.chapter=chapter;
@@ -46,7 +47,7 @@ void GameWidget::home(){
 }
 void GameWidget::activate(int index){
     if(index<0 || index>=buttons.size() || !buttons[index].enabled)return;
-    auto fn=buttons[index].action;fn();
+    audio.play("ui_click");auto fn=buttons[index].action;fn();
 }
 int GameWidget::buttonAt(QPointF pos) const{
     double z=std::min(width()/1280.,height()/720.);
@@ -83,7 +84,8 @@ void GameWidget::rebuildMenu(){
     nameField->setVisible(screen==Screen::Settings);urlField->setVisible(screen==Screen::Settings);
     chatField->setVisible(screen==Screen::Community && chatTab);feed->setVisible(chatField->isVisibleTo(this));
     layoutFields();setFocus();
-    wrenchSnap.setMuted(!profile.audio);bridgeThud.setMuted(!profile.audio);
+    bool mission=campaign.playing() || campaign.screen==Screen::StoryCard || campaign.screen==Screen::StageClear;
+    audio.select(!mission?"menu":campaign.endless || campaign.chapter==0?"survival":campaign.chapter==3?"siege":"frontier",profile.audio);
     auto button=[&](int x,int y,int w,int h,QString label,std::function<void()> action,bool enabled=true){
         buttons.push_back({{x,y,w,h},label,action,enabled});
     };
@@ -101,6 +103,7 @@ void GameWidget::rebuildMenu(){
     if(screen==Screen::ChapterSelect){
         for(int i=0;i<4;++i)
             button(120+(i%2)*532,211+(i/2)*161,507,136,chapters[i].title,[=]{launch(i);},profile.unlocked(i));
+        for(int d=0;d<3;++d)button(132+175*d,529,160,44,(profile.difficulty==d?"✓ ":"")+QStringList{"Easy","Medium","Hard"}[d],[this,d]{profile.difficulty=d;saveProfile();rebuildMenu();});
     }else if(screen==Screen::Wardrobe){
         QStringList tabs={"Skin","Hair","Shirt","Pants","Footwear","Gear","Hat","Companion"};
         for(int c=0;c<8;++c)button(410+c*98,198,95,45,tabs[c],[=]{
@@ -123,7 +126,7 @@ void GameWidget::rebuildMenu(){
         button(420,500,345,52,owned?(equipped?"Equipped":category==5?"Owned":"Equip"):
             QString("Buy · %1 coins").arg(Profile::price(category,choice)),[this,owned]{
                 if(!owned && !profile.buy(category,choice)){notice="More coins needed";return;}
-                if(!owned){effect="stars white";effectStart=elapsed;}
+                if(!owned){audio.play("coin");effect="stars white";effectStart=elapsed;}
                 if(category==7)profile.equippedCompanion=Profile::catalog()[7][choice];
                 if(category==6){profile.equippedHat=Profile::catalog()[6][choice];assets.equip(profile.outfit+QStringList{profile.equippedHat});}
                 if(category<5){profile.outfit[category]=Profile::catalog()[category][choice];assets.equip(profile.outfit+QStringList{profile.equippedHat});}
@@ -136,7 +139,7 @@ void GameWidget::rebuildMenu(){
             if(n.isEmpty()||u.host().isEmpty()||(u.scheme()!="http" && u.scheme()!="https")){notice="Enter a name and a valid HTTP(S) server URL";return;}
             bool changed=n!=profile.name || u.toString()!=profile.url;
             profile.name=n;profile.url=u.toString();notice="Settings saved";saveProfile();if(changed)network.connectChat();setFocus();});
-        button(650,212,495,48,profile.audio?"Sound effects   On":"Sound effects   Off",[this]{profile.audio=!profile.audio;saveProfile();rebuildMenu();});
+        button(650,212,495,48,profile.audio?"Game audio   On":"Game audio   Off",[this]{profile.audio=!profile.audio;saveProfile();rebuildMenu();});
         button(650,279,495,48,confirmReset?"Confirm reset · erase local progress":"Reset save",[this]{
             if(!confirmReset){confirmReset=true;notice="Press again to erase your save";rebuildMenu();return;}
             profile=Profile{};assets.equip(profile.outfit+QStringList{profile.equippedHat});feed->clear();saveProfile();home();});

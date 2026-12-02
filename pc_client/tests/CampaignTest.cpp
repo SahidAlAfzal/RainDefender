@@ -39,7 +39,7 @@ int main() {
     run.start(true);
     for (int n=1;n<=4;++n) {
         run.tick(45,100,100,1200);
-        check(run.chapter==n%3 && run.screen==Screen::Endless,"Endless season rollover");
+        check(run.chapter==0 && run.screen==Screen::Endless,"Endless season rollover");
     }
     run.tick(.01,0,100,1200); check(run.screen==Screen::GameOver,"Missing defeat");
     run.start(false); run.advance(); run.tick(.01,0,12,1200);

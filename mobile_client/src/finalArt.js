@@ -48,12 +48,12 @@ export function siegeWorld(c,g,prop){
  for(const [i,tower] of s.towers.entries()){
   const {x,y}=tower,top=y+32;masonry(c,x-32,top,64,579-top);masonry(c,x-39,top-6,78,13);
   for(let j=0;j<4;j++)masonry(c,x-37+j*21,top-17,11,14);
-  rect(c,x-4,top+33,8,20,'#171e2a');glow(c,x+14,488,48,'#ffae4b77');prop(a.torch[Math.floor(t*9)%6],x+14,45,45,505);
+  rect(c,x-4,top+33,8,20,'#171e2a');glow(c,x+14,488,48,'#ffae4b77');
   const shooting=s.progress<100&&(tower.draw>0||tower.release>0),row=a.sheets[i?'archer_black':'archer_red'][shooting?1:0];
   const frame=shooting?tower.release>0?Math.min(10,8+Math.floor((.24-tower.release)/.08)):Math.min(7,Math.floor(tower.draw/.09)):Math.floor(t*6+i)%row.length;
   c.save();c.translate(x+42,top-5);c.scale(-1.6,1.6);c.drawImage(row[frame],0,-64);c.restore();
  }
- prop(im['Angel Statue'],2412,59,76,390);
+ prop(im['Angel Statue'],1940,64,64);for(const x of [244,2002])prop(a.torch[Math.floor(t*9)%6],x,48,48);
  c.save();c.beginPath();c.rect(2378,418,62,161);c.clip();for(let x=2378;x<2440;x+=9)rect(c,x,416-s.gate*170,4,166,'#676773');
  for(let y=430;y<579;y+=37)rect(c,2378,y-s.gate*170,65,5,'#484854');c.restore();
  const angle=(1-s.progress/100)*Math.PI/2;c.save();c.translate(2320,579);c.rotate(angle);
@@ -70,7 +70,7 @@ export function stageAction(c,g){
   c.drawImage(g.a.axe,-12,-31,31,39);c.restore();
  }
  if(!s)return;
- if(s.guard||(s.cranking&&s.durability)){
+ if(s.shieldRaised){
   c.save();c.translate(g.x+19*g.face,g.y-49);c.scale(g.face,1);c.rotate(-.24);
   c.beginPath();for(const [x,y] of [[-11,-20],[10,-18],[13,-9],[10,12],[0,22],[-10,13]])c.lineTo(x,y);c.closePath();
   c.fillStyle='#805a41';c.fill();c.strokeStyle='#bec8ce';c.lineWidth=3;c.stroke();rect(c,-3,-4,7,8,'#a3b0ba');c.restore();

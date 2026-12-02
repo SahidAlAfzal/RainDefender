@@ -42,6 +42,7 @@ Assets::Assets() {
     QFile file(root.filePath("asset_manifest.json"));
     if (!file.open(QIODevice::ReadOnly)) throw std::runtime_error(file.errorString().toStdString());
     const auto manifest = QJsonDocument::fromJson(file.readAll()).object();
+    rootDir=root;audio=manifest["audio"].toObject();
     auto load = [&](const QString &path) {
         QImage image(root.filePath(path));
         if (image.isNull()) throw std::runtime_error(("Cannot load " + root.filePath(path)).toStdString());
@@ -104,6 +105,7 @@ Assets::Assets() {
         sawmill.append(forge.copy(col*64,64,64,64));
         torch.append(flames.copy(col*32,32,32,32));
     }
+    for(auto name:{"Tree1","Birch1","Weeping Willow1","Flowering Tree"})riverTrees.append(prop(name));
     willow=prop("Weeping Willow2"); birch=prop("Birch2");
     const auto decor=prop("Decor");
     rocks=decor.copy(192,272,96,48); shrub=decor.copy(0,448,64,32);

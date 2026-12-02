@@ -7,7 +7,7 @@ export const lines=[
 export function pet(c,a,id,x,y,moving,face,time){
  const sheet=a.sheets[id];if(!sheet)return;
  const wisp=id==='Wisp with outline',row=sheet[moving&&!wisp?1:0];
- c.save();c.translate(Math.round(x),Math.round(y));c.scale(face,1);
+ c.save();c.translate(Math.round(x),Math.round(y));const baseFacesLeft=id==="GandalfHardcore fat cat";c.scale(baseFacesLeft?-face:face,1);
  if(wisp){c.translate(0,-72+4*Math.sin(time*3));c.fillStyle='#51dcf230';c.beginPath();c.ellipse(0,-16,22,20,0,0,Math.PI*2);c.fill();}
  c.drawImage(row[Math.floor(time*(moving?10:6))%row.length],-32,-64,64,64);c.restore();
 }
@@ -22,7 +22,7 @@ export function drawWorldPolish(c,g){
  c.drawImage(g.a.sheets['Quest marker'][0][Math.floor(g.t*9)%16],x-24,g.floor(x)-146+4*Math.sin(g.t*3),48,48);
 }
 export function travel(c,g,age){
- const {a,chapter}=g,t=Math.min(1,age/6),x=160+840*t,y=470-(chapter===1?180*t:0);
+ const {a,chapter}=g,t=Math.min(1,age/6),x=160+840*t;const ridge=u=>Math.round(495-46*u/1280+12*Math.sin(u/175));let y=470-(chapter===1?180*t:0);
  a.skies[chapter===2?2:0].forEach((layer,i)=>c.drawImage(layer,-t*(60+i*20),0,1700,720));
  c.fillStyle=chapter===1?'rgba(175,205,225,'+(.57*t)+')':'rgba(28,28,52,'+(.25+.22*t)+')';c.fillRect(0,0,1280,720);
  for(let i=0;i<6;i++)c.drawImage(a.images['cloud'+(i+1)],(1600+i*266-age*(18+i*8))%1600-150,i%3*63,260,100);
@@ -34,10 +34,14 @@ export function travel(c,g,age){
  }else if(chapter===1){
   c.drawImage(a.images['hot air balloon'],x-100,y-238,200,260);c.fillStyle='rgba(235,250,255,'+t+')';for(let i=0;i<70;i++)c.fillRect((i*37+age*66)%1280,(i*67+age*44)%620,2,2);
  }else{
-  c.fillStyle='#47515e';c.fillRect(0,y,1280,250);c.fillStyle='#d7e6ee';c.fillRect(0,y,1280,7);
+  c.globalAlpha=.35+.5*t;c.drawImage(a.skies[0][2],690-80*t,58,660,415);c.globalAlpha=1;
+  for(let i=0;i<12;i++){const u=i*123-45*t,h=80+i%4*26;c.drawImage(a.pine,u,ridge(u)-h,86,h);}
+  for(let u=0;u<1280;u+=2){const h=ridge(u);c.fillStyle='#47515e';c.fillRect(u,h,2,720-h);c.fillStyle='#d7e6ee';c.fillRect(u,h,2,7);}y=ridge(x);
   if(Math.sin(age*3)>.99){c.fillStyle='#e1e6ff30';c.fillRect(0,0,1280,720);}
  }
- const row=g.sprite[chapter===2?2:0];c.drawImage(row[Math.floor(age*9)%row.length],x-80,y-112,160,128);
- pet(c,a,g.profile.equippedCompanion,x-50,y,chapter===2,1,age);
+ const row=g.sprite[chapter===2?2:0];const frame=row[Math.floor(age*9)%row.length];
+ if(chapter===1){const rim=y-16;c.save();c.beginPath();c.rect(x-27,rim-58,54,58);c.clip();c.drawImage(frame,x-60,rim-63,120,96);c.restore();}
+ else if(chapter===2){c.save();c.translate(x,y);c.scale(-2,2);c.drawImage(frame,-40,-frame.feet);c.restore();pet(c,a,g.profile.equippedCompanion,x-50,ridge(x-50),true,1,age);}
+ else{c.drawImage(frame,x-80,y-112,160,128);pet(c,a,g.profile.equippedCompanion,x-50,y,false,1,age);}
  c.fillStyle='#141a23dd';c.fillRect(0,625,1280,95);c.fillStyle='#f0d8a7';c.font='bold 34px Almendra';c.fillText(['River Passage','Above the Clouds','Approach to the Fortress'][chapter],80,680);
 }

@@ -3817,5 +3817,29 @@
         16
       ]
     }
+  },
+  "audio": {
+    "music": {
+      "menu": "audio/menu.wav",
+      "survival": "audio/survival.wav",
+      "frontier": "audio/frontier.wav",
+      "siege": "audio/siege.wav"
+    },
+    "sfx": {
+      "jump": "audio/jump.wav",
+      "dash": "audio/dash.wav",
+      "hurt": "audio/hurt.wav",
+      "pickup": "audio/pickup.wav",
+      "deposit": "audio/deposit.wav",
+      "work": "audio/work.wav",
+      "shield_block": "audio/shield_block.wav",
+      "shield_break": "audio/shield_break.wav",
+      "heal": "audio/heal.wav",
+      "coin": "audio/coin.wav",
+      "ui_click": "audio/ui_click.wav",
+      "stage_clear": "audio/stage_clear.wav",
+      "wrench-snap": "audio/wrench-snap.wav",
+      "bridge-lock": "audio/bridge-lock.wav"
+    }
   }
 }

@@ -25,6 +25,8 @@ int GameWidget::direction() const {
 void GameWidget::resetStage() {
     dialogue=-1;travel=-1;effectStart=-10;player=Player{}; items=ItemSystem{}; rain=RainSystem{};
     player.hp=player.maxHp=profile.owned.contains("Traveler's Flask")?115:100;
+    const double pressure[2][3]={{.60,.78,1.},{.70,1.,1.28}};
+    player.hazard=campaign.endless?1.:pressure[campaign.chapter!=0][profile.difficulty];
     player.recharge=profile.owned.contains("Swift Boots Charm")?1.10:1.;
     stageStart=campaign.time;stageDodges=campaign.dodged;
     camera=loadTime=0; loading=false;
@@ -34,10 +36,6 @@ void GameWidget::resetStage() {
     if (hauling() || forgeChapter() || passChapter()) {player.worldWidth=hauling()?Harvest::width:passChapter()?Pass::width:Forge::width; items.items.clear(); items.supplyOnly=true;}
     siege=SiegeStage{};siegeUse=false;mouseShield=false;
     if(siegeChapter()){
-        if(bridgeThud.source().isEmpty()){
-            wrenchSnap.setSource(QUrl("qrc:/audio/wrench-snap.wav"));wrenchSnap.setVolume(.5);
-            bridgeThud.setVolume(.65);bridgeThud.setSource(QUrl("qrc:/audio/bridge-lock.wav"));
-        }
         player.siegeTerrain=true;player.worldWidth=Siege::width;player.x=Siege::camp;
         player.feetY=Siege::groundY(player.x);items.items.clear();items.supplyOnly=true;
     }
@@ -58,11 +56,11 @@ void GameWidget::keyPressEvent(QKeyEvent *e) {
     if(key==Qt::Key_E && passChapter()) passUse=true;
     if (key==Qt::Key_E && forgeChapter()) forgeUse=true;
     if (key==Qt::Key_E && hauling()) {
-        if (Harvest::atSupply(player.x) && player.carried<3) ++player.carried;
+        if (Harvest::atSupply(player.x) && player.carried<3) {++player.carried;audio.play("pickup");}
         if (Harvest::atBoat(player.x) && player.carried>0) loading=true;
     }
-    if (key==Qt::Key_Shift){player.dash(direction());if(player.dashTime>0){effect="lines";effectStart=elapsed;}}
-    if (key==Qt::Key_W || key==Qt::Key_Up || key==Qt::Key_Space) player.jump();
+    if (key==Qt::Key_Shift){auto before=player.dashTime;player.dash(direction());if(player.dashTime>before){audio.play("dash");effect="lines";effectStart=elapsed;}}
+    if (key==Qt::Key_W || key==Qt::Key_Up || key==Qt::Key_Space) {bool grounded=player.grounded;player.jump();if(grounded&&!player.grounded)audio.play("jump");}
 }
 namespace {
 constexpr std::array<int,3> puddles={320,604,880};
@@ -71,13 +69,16 @@ constexpr int puddleWidth=120;
 void GameWidget::simulate(double dt) {
     int season=campaign.chapter;
     rain.configure(season,campaign.intensity(player.banked),
-                   campaign.endless?1+std::log1p(int(campaign.time/45))*.55:1,player.worldWidth);
+                   campaign.endless?1+std::log1p(int(campaign.time/45))*.55:player.hazard,player.worldWidth);
+    rain.speedScale=campaign.endless?1.+.07*std::log1p(campaign.time/45):hauling() && profile.difficulty==1?.90:player.hazard;
+    rain.damageScale=player.hazard;
     warm=player.sheltered()?4:std::max(0.,warm-dt);
     player.terrainSpeed=1;
     if (forgeChapter() && Forge::flooded(player.x) && player.feetY>=Forge::waterY) player.terrainSpeed=.6;
     if (season==1 && campaign.endless) for (int left:puddles)
         if (player.x>=left && player.x<=left+puddleWidth) player.terrainSpeed=.6;
     if (rain.blizzard && warm==0 && !player.ward && player.canopy<=0) player.terrainSpeed=.65;
+    const int cargo=player.carried,ward=player.ward;const bool flying=forge.flying;
     const int shield=player.durability;const double warmth=pass.warmth;
     const int hp=player.hp, dodged=rain.dodged, bank=player.banked;
     if (forgeUse) {forge.interact(player,campaign.stage().quota); forgeUse=false;}
@@ -94,8 +95,8 @@ void GameWidget::simulate(double dt) {
         const int oldBroken=siege.broken;
         siege.leafDrift+=dt*rain.windAt(rain.seasonTime)*85;
         siege.tick(dt,player,held.contains(Qt::Key_E),siegeUse);siegeUse=false;
-        if(siege.broken!=oldBroken)wrenchSnap.play();
-        if(!lowered && player.bridgeDown)bridgeThud.play();
+        if(siege.broken!=oldBroken)audio.play("wrench-snap");
+        if(!lowered && player.bridgeDown)audio.play("bridge-lock");
         player.banked=int(siege.progress);
         player.fireCover=Siege::tent(player.x) || player.x>=Siege::courtyard;
     }
@@ -133,6 +134,13 @@ void GameWidget::simulate(double dt) {
     if(shield && !player.durability)burst="debuff black";
     if(!burst.isEmpty()){effect=burst;effectStart=elapsed;}
     petX+=(player.x-player.facing*52-petX)*(-std::expm1(-6*dt));
+    if(player.hp<hp)audio.play("hurt");
+    if(player.carried>cargo)audio.play("pickup");
+    if((!forge.flying && items.lastPickup>=0) || player.hp>hp)audio.play("heal");
+    if(rain.shieldImpact || player.durability<shield || player.ward<ward)audio.play(shield>0 && !player.durability?"shield_break":"shield_block");
+    if(player.durability>shield || (forgeChapter() && player.banked>bank))audio.play("work");
+    if((forge.mining>0 || pass.chop>0 || siege.cranking) && elapsed>=workAt){audio.play("work");workAt=elapsed+.5;}
+    if((!siegeChapter() && player.banked>bank) || (!flying && forge.flying))audio.play("deposit");
     int delivered=player.banked-bank;
     campaign.banked+=siegeChapter()?siege.delivered:delivered;
     siege.delivered=0;
@@ -143,7 +151,7 @@ void GameWidget::simulate(double dt) {
     campaign.tick(dt,player.hp,player.banked,player.x);
     if (forge.flying && forge.flight>=Forge::flightTime) campaign.finishFlight();
     if(campaign.screen==Screen::StageClear){
-        reward=profile.clear(season,campaign.time-stageStart,player.hp,player.maxHp,campaign.dodged-stageDodges);
+        audio.play("stage_clear");reward=profile.clear(season,campaign.time-stageStart,player.hp,player.maxHp,campaign.dodged-stageDodges);
         saveProfile();network.submitScore();
     }else if(campaign.endless && campaign.screen==Screen::GameOver){
         endlessScore=int(campaign.time)+campaign.banked*50+campaign.dodged;
@@ -153,7 +161,7 @@ void GameWidget::simulate(double dt) {
     if (campaign.chapter!=season) {
         if(campaign.endless){items=ItemSystem{}; player.carried=0;} else resetStage();
     }
-    if (!campaign.playing()) {screenTime=0; held.clear(); rebuildMenu(); if(profile.audio)QApplication::beep();}
+    if (!campaign.playing()) {screenTime=0; held.clear(); rebuildMenu();}
 }
 void GameWidget::keyReleaseEvent(QKeyEvent *e) {if (!e->isAutoRepeat()) {held.remove(e->key()); if (e->key()==Qt::Key_E) {pass.stoking=false; pass.chop=0; pass.chopping=-1; forge.mining=0; loading=false; loadTime=0;}}}
 void GameWidget::mousePressEvent(QMouseEvent *e) {
@@ -213,6 +221,7 @@ void GameWidget::arena(QPainter &p) const {
             p.drawImage(QRect(QPoint(x,65+(j%3)*52),cloud.size()*2),cloud);
         }
     }
+    if(campaign.endless)p.fillRect(QRect(0,0,1280,640),QColor(20,29,48,std::min(70,int(campaign.time/4))));
     if (clear) {
         p.fillRect(QRect(0,644,1280,76),sky.back().pixelColor(0,sky.back().height()-1));
         return;
@@ -223,7 +232,7 @@ void GameWidget::arena(QPainter &p) const {
     }
     if(passChapter()) {
         double fade=std::min(1.,pass.clearAge/3.);
-        p.fillRect(QRect(0,0,1280,720),QColor(42,62,90,qRound(128*(1-fade))));
+        QLinearGradient dusk(0,0,0,650);dusk.setColorAt(0,QColor(14,31,58,qRound(206*(1-fade))));dusk.setColorAt(1,QColor(37,58,84,qRound(157*(1-fade))));p.fillRect(QRect(0,0,1280,720),dusk);
         p.fillRect(QRect(0,0,1280,720),QColor(255,245,209,qRound(28*fade)));
         p.translate(-qRound(camera),0);pass.drawWorld(p,assets,player,elapsed);return;
     }
@@ -243,6 +252,19 @@ void GameWidget::arena(QPainter &p) const {
     };
     const bool ready=!campaign.endless && player.banked>=campaign.stage().quota;
     if (season==0) {
+        p.save();p.setOpacity(.55);
+        prop(assets.cottage,245,105,100);
+        static constexpr int grove[][3]={{337,0,112},{412,1,91},{453,3,86},{664,2,108},{733,1,96},{897,0,113},{1218,3,89},{1360,1,92},{1419,2,114},{1503,0,99},{1724,3,109},{1771,1,85},{1922,0,103}};
+        for(const auto &tree:grove){
+            const int x=tree[0],scale=tree[2];const auto &im=assets.riverTrees[tree[1]];
+            int h=scale*3/2,w=h*im.width()/im.height();
+            p.save();p.translate(x,Arena::ground);p.scale(x%2?-1:1,1);
+            p.drawImage(QRect(-w/2,-h,w,h),im);p.restore();
+            prop(assets.shrub,x+18,38,24);prop(assets.grass,x-36,31,19);
+        }
+        for(int x:{58,hauling()?Harvest::boat-45:Arena::dock-45})prop(assets.torch[int(elapsed*8)%6],x,40,52);
+        if(rain.beatTime()<4.5)for(int i=0;i<4;++i)p.drawImage(QRect(int(camera)+int(std::fmod(elapsed*42+i*148,1450.))-70,105+14*i,40,26),assets.birds[i]);
+        p.restore();
         int boatX=hauling()?Harvest::boat:Arena::dock;
         for (int x:{42,185,284,540,802,1250,1680,1990}) prop(assets.grass,x,45,32);
         prop(assets.tent,Arena::tentLeft,192,192);
@@ -252,7 +274,7 @@ void GameWidget::arena(QPainter &p) const {
             glow.setColorAt(1,Qt::transparent); p.fillRect(QRect(boatX-22,488,204,134),glow);
         }
         prop(assets.boat,boatX,160,64);
-        if (hauling()) for (int n=0;n<player.banked;++n)
+        for (int n=0;n<std::min(12,player.banked);++n)
             prop(assets.bundle,boatX+25+(n%6)*14,16,20,8+(n/6)*8);
     } else if (season==1) {
         for (int i=0;i<3;++i) prop(assets.willow,240+i*270,200,180);
@@ -342,6 +364,7 @@ void GameWidget::paintEvent(QPaintEvent *) {
         if (!forge.flying || player.hp<=20) hud.draw(p,assets,player,rain,campaign);
         if(passChapter()) pass.drawHud(p,campaign.storm);
         if (player.hp<=20) hud.drawLowHealth(p,elapsed);
+        if(!campaign.endless){p.fillRect(812,92,105,29,QColor("#203239"));p.setPen(Qt::white);p.drawText(QRect(812,92,105,29),Qt::AlignCenter,profile.difficultyName());}
         if(dialogue>=0)paintIntro(p);
     } else drawScreen(p);
 }

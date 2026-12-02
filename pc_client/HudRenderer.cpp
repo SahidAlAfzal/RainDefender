@@ -24,13 +24,13 @@ void HudRenderer::draw(QPainter &p,const Assets &a,const Player &s,const RainSys
     p.drawText(QRect(24,80,97,36),Qt::AlignCenter,QString::number(s.hp));
     p.drawText(148,98,s.siegeTerrain?QString("%1%").arg(s.banked):s.passTerrain?QString("%1 logs").arg(s.banked):run.endless?QString("%1 banked").arg(run.banked):QString("%1 / %2").arg(s.banked).arg(run.stage().quota));
     const char *names[]={"Cursed Drizzle","Gale Needles","Heavy Deluge","Rolling Squall"};
-    p.fillRect(QRect(990,20,265,66),QColor(23,32,43,211));
-    p.drawText(1010,47,s.siegeTerrain?"Black cyclone":s.passTerrain?(run.storm>0?"Snow & sleet":"Clear skies"):rain.blizzard?"Blizzard surge":run.chapter==2?(rain.phase==2?"Heavy hail":"Fast sleet"):names[rain.phase]);
+    p.fillRect(QRect(939,16,321,74),QColor(23,32,43,211));
+    p.drawText(957,47,s.siegeTerrain?"Black cyclone":s.passTerrain?(run.storm>0?"Snow & sleet":"Clear skies"):rain.blizzard?"Blizzard surge":run.chapter==2?(rain.phase==2?"Heavy hail":"Fast sleet"):names[rain.phase]);
     double heading=rain.windAt(rain.seasonTime+1.5);
     p.save();p.translate(1220,40);p.rotate(90*(1-heading));
     p.setPen(QPen(QColor("#bed6d8"),2));p.drawLine(-13,0,13,0);p.drawLine(13,0,7,-5);p.drawLine(13,0,7,5);p.restore();
     p.setFont(QFont("Alegreya",10));
-    p.drawText(1010,71,s.passTerrain && run.storm==0?"Storm passed":rain.beatName());
+    p.drawText(957,71,s.passTerrain && run.storm==0?"Storm passed":rain.beatName());
     const QStringList phases={"Gathering storm","Rising storm","Final Surge"};
     QString objective=run.endless?QString("Endless  ·  Season %1").arg(1+int(run.time/45)):QString::fromUtf8(run.stage().title);
     QString action=phases[run.intensity(s.banked)];
@@ -68,7 +68,7 @@ void HudRenderer::draw(QPainter &p,const Assets &a,const Player &s,const RainSys
         if (s.banked>=run.stage().quota) hint="← Camp   ·   E to launch";
         else hint=s.carried?"← Workbench   ·   E to forge":"Hold E at the quarry   →";
     }
-    p.setPen(QColor("#e5dbbc")); p.drawText(QRect(740,675,510,45),Qt::AlignRight|Qt::AlignVCenter,hint);
+    p.setPen(QColor("#e5dbbc")); p.drawText(QRect(670,675,574,45),Qt::AlignRight|Qt::AlignVCenter,hint);
 }
 
 void HudRenderer::drawLowHealth(QPainter &p,double time) const {

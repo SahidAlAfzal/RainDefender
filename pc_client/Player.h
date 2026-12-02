@@ -16,6 +16,7 @@ struct Player {
     void jump();
     int worldWidth=Arena::width;
     double x=115, velocity=0, cooldown=0, dashTime=0, canopy=0, swift=0, grace=0, animation=0;
+    double hazard=1;
     double recharge=1;
     int maxHp=100,hp=100, carried=0, banked=0, ward=0, facing=1, dashFacing=1;
     struct Ghost { double x, life, y; int facing; };

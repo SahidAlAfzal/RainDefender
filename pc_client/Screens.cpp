@@ -48,6 +48,7 @@ void GameWidget::drawScreen(QPainter &p) const {
         case Screen::Victory:title="Victory   ·   The seasons return";break;
         default:title="Lost to the storm";break;
         }
+        if(s==Screen::StoryCard || s==Screen::StageClear)title+="   ·   "+profile.difficultyName();
         text({119,137,1050,52},title,34,paper,Qt::AlignLeft|Qt::AlignVCenter,true);
         if(s==Screen::Wardrobe){
             QRect stage(122,245,225,226);p.fillRect(stage,QColor("#263b46"));

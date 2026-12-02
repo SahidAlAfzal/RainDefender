@@ -70,6 +70,8 @@ void RainSystem::spawn(double cameraLeft) {
         speed*=.7;damage=type==RainType::Heavy?12:type==RainType::Gale?10:8;
         radius=type==RainType::Heavy?3:1;
     }
+    speed*=speedScale;damage=qRound(damage*damageScale);
+    if(density>1 && damageScale==1)angle*=std::min(1.15,density);
     double x=spawnX(cameraLeft,angle);
     if(season==3 && x>=Siege::courtyard)return;
     drops.push_back({x,-12,speed*std::tan(angle*radians),speed,radius,damage,type});
@@ -78,7 +80,7 @@ void RainSystem::burst(double x,double y) {
     for (int i=0;i<6;++i) sparks.push_back({x,y,randomIn(-145,145),randomIn(-205,-80),.4});
 }
 void RainSystem::tick(double dt,Player &p,ItemSystem &items,double cameraLeft,bool passenger,bool precipitate) {
-    passWeather=p.passTerrain; chillHit=0;
+    passWeather=p.passTerrain; chillHit=0;shieldImpact=false;
     seasonTime+=dt;
     wind=windAt(seasonTime)<0?-1:1;
     blizzard=!passWeather && season==2 && std::fmod(seasonTime,14.-2*intensity)>=9.-2*intensity;
@@ -115,7 +117,7 @@ void RainSystem::tick(double dt,Player &p,ItemSystem &items,double cameraLeft,bo
     }
     for (auto it=drops.begin();it!=drops.end();) {
         auto &d=*it;
-        if (d.type==RainType::Heavy) d.vy+=350*dt;
+        if (d.type==RainType::Heavy) d.vy+=350*dt*speedScale*speedScale;
         const double oldX=d.x,oldY=d.y;
         d.x+=d.vx*dt; d.y+=d.vy*dt;
         if(p.siegeTerrain){
@@ -162,7 +164,7 @@ void RainSystem::tick(double dt,Player &p,ItemSystem &items,double cameraLeft,bo
         QRectF area(d.x-d.radius,d.y-d.radius,2*d.radius,2*d.radius);
         bool stopped=false;
         if(p.shieldUp && d.type==RainType::Heavy && p.hitbox().adjusted(-7,-8,7,0).intersects(area)){
-            burst(d.x,d.y); stopped=true;
+            shieldImpact=true;burst(d.x,d.y); stopped=true;
         } else if (!passenger && p.canopy>0 && std::abs(d.vx)<d.vy*std::tan(25*radians)
             && std::abs(d.x-p.x)<60 && d.y>p.feetY-132 && d.y<p.feetY-105) {
             burst(d.x,d.y); stopped=true;
@@ -204,7 +206,8 @@ void RainSystem::draw(QPainter &p) const {
         bool slanted=d.type==RainType::Gale || d.type==RainType::Curtain;
         QPoint tip(qRound(d.x),qRound(d.y));
         if(passWeather) {
-            const QColor outline("#26394e"), ice("#e9fcff");
+            streak(p,tip,d.vx,d.vy,18,2,QColor(23,45,70,155));
+            const QColor outline("#101d37"), ice("#bdffff");
             int x=tip.x(), y=tip.y();
             if (heavy) {
                 p.fillRect(x-2,y-3,4,7,outline); p.fillRect(x-3,y-2,6,5,outline);
@@ -215,7 +218,7 @@ void RainSystem::draw(QPainter &p) const {
                 p.fillRect(x,y-2,1,5,ice); p.fillRect(x-2,y,5,1,ice);
             } else {
                 QPoint tail=tip-QPoint(qRound(12*d.vx/std::hypot(d.vx,d.vy)),qRound(12*d.vy/std::hypot(d.vx,d.vy)));
-                p.setPen(QPen(outline,3,Qt::SolidLine,Qt::SquareCap));p.drawLine(tip,tail);
+                p.setPen(QPen(outline,5,Qt::SolidLine,Qt::SquareCap));p.drawLine(tip,tail);
                 p.setPen(ice);p.drawLine(tip,tail);
             }
             continue;

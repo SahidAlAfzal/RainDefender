@@ -14,7 +14,8 @@ void ItemSystem::spill(Player &p) {
 void ItemSystem::tick(double dt,Player &p,int maxBank) {
     lastPickup=-2;
     auto location=[&](){return double(QRandomGenerator::global()->bounded(250,p.worldWidth-210));};
-    wheatTimer-=dt; potionTimer-=dt;
+    const double pace=supplyOnly?1.:1.+std::min(.4,p.banked*.01);
+    wheatTimer-=dt*pace;potionTimer-=dt*pace;
     if (!supplyOnly && wheatTimer<=0) { items.push_back({location(),7,0,-1}); wheatTimer+=1.65; }
     if (potionTimer<=0) {
         double x=location();

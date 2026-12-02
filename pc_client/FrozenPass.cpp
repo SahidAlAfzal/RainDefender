@@ -38,7 +38,7 @@ void FrozenPass::tick(double dt,Player &p,bool use,double storm,int chill) {
     if (storm>0) fuel=std::max(0.,fuel-dt*100/30);
     else clearAge+=dt;
     warmth=std::max(0.,warmth-chill);
-    warmth=std::clamp(warmth+dt*(inGlow(p)?22.:storm>0?-2.8:2.8),0.,100.);
+    warmth=std::clamp(warmth+dt*(inGlow(p)?22.:storm>0?-2.8*p.hazard:2.8),0.,100.);
     if (warmth==0) {
         coldDamage+=dt*6;
         int loss=int(coldDamage);p.hp=std::max(0,p.hp-loss);coldDamage-=loss;
@@ -72,6 +72,7 @@ void FrozenPass::drawWorld(QPainter &p,const Assets &a,const Player &player,doub
     auto prop=[&](const QImage &im,int x,int w,int h,int lift=0){
         p.drawImage(QRect(x-w/2,qRound(Pass::groundY(x))-h-lift,w,h),im);
     };
+    prop(a.largePine,1285,65,110);prop(a.snowRocks,1323,49,24);
     for (int x:{30,490,885,1380}) {
         int h=128+x%83;
         prop(x%3?a.pine:a.largePine,x,h*2/3,h);

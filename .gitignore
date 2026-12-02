@@ -10,3 +10,7 @@ save_data.json
 /server/__pycache__/
 /server/*.db*
 /server/.venv/
+
+# Ignore raw asset archives
+assets/*.zip
+assets/**/*.zip

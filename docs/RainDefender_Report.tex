@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{titlesec,fancyhdr,xcolor,booktabs,tabularx,array,tikz,hyperref}
+\definecolor{navy}{HTML}{233B50}
+\definecolor{gold}{HTML}{97723F}
+\definecolor{pale}{HTML}{EFF3F4}
+\hypersetup{colorlinks=true,linkcolor=navy,pdftitle={Rain Defender},pdfauthor={Imran Ahamed, Sahid Al Afzal, Prosenjit Hawlader, Arsalan Ahmed}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\scshape Rain Defender}\rhead{\small Computer Graphics Laboratory}
+\lfoot{\small Jadavpur University}\rfoot{\small\thepage}
+\titleformat{\section}{\fontsize{17}{21}\selectfont\bfseries\color{navy}}{\thesection}{.6em}{}[\color{gold}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{navy}}{}{0pt}{}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\renewcommand{\arraystretch}{1.28}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\note}[1]{\par\smallskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #1}}\par}
+\tikzset{box/.style={draw=navy,fill=pale,rounded corners=2pt,align=center,font=\small,minimum height=9mm},flow/.style={->,thick,draw=gold}}
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}\centering
+\vspace*{1cm}
+{\Large\scshape Jadavpur University, Kolkata\par}
+{\large Department of Computer Science and Engineering\par}
+\vfill
+{\color{gold}\rule{\linewidth}{1pt}}\par\medskip
+{\large Computer Graphics Laboratory --- Project Report\par}
+B.E. CSE, 3rd Year, Section A3\par\bigskip
+{\fontsize{44}{50}\selectfont\bfseries\color{navy} Rain Defender\par}\medskip
+{\Large\itshape A Cross-Platform 2D Pixel-Art Survival Adventure with Layered Sprite Compositing, Dynamic Weather Systems, and Live Multiplayer Services\par}\medskip
+{\color{gold}\rule{\linewidth}{1pt}}
+\vfill
+\begin{tabular}{ll}\toprule\textbf{Roll Number}&\textbf{Name}\\\midrule
+002410501064&Imran Ahamed\\002410501065&Sahid Al Afzal\\002410501066&Prosenjit Hawlader\\002410501067&Arsalan Ahmed\\\bottomrule\end{tabular}
+\vfill December 2026
+\end{titlepage}\hypersetup{pageanchor=true}
+\tableofcontents
+\vfill
+\note{\textbf{Reading the diagrams.} Solid arrows identify implemented data paths or drawing order. A dashed connection identifies an optional operational integration.}
+\clearpage
+\section{Abstract \& Project Overview}
+Rain Defender follows a traveler who escapes a flooding riverbank, crosses a forge ridge by balloon, survives a mountain blizzard and reaches a fortress under siege. Each journey places a resource on one side of a hazardous route and a reason to return on the other. A player deciding whether to carry one more bundle trades fewer crossings against slower movement and longer exposure to the next squall.
+
+The project implements this premise twice: a native Qt application for Windows and macOS and a Canvas application packaged for Android. Both draw a scrolling world through a $1280\times720$ virtual viewport. Their common asset manifest identifies the same animation frames; each client owns its simulation, input, drawing and local profile. Live services connect their players through scores, presence and chat. Movement, combat and chapter progression take place on the device.
+
+\section{Game Narrative, World \& Chapter Design}
+\subsection{The Black Harvest}
+The starting field and its tent occupy the western end of a 2,304-unit riverbank. The player takes wheat manually and carries up to three bundles to the eastern dock. Loading takes about 0.6 seconds. Twelve banked bundles ready the boat; walking to its boarding point completes the chapter. The distinction matters: reaching shelter, depositing cargo and boarding are three separate decisions.
+
+\subsection{The Flooded Forge}
+The return journey reverses the first chapter's geography. A sheltered eastern quarry supplies ore; the furnace, workbench and tethered balloon sit back at western camp. The player swings a pickaxe at the veins, crosses a flooded basin and forges the ore at the bench. Raised stones offer a dry route over the slower water. Processing twelve ores readies the balloon, whose takeoff ends the stage.
+
+\subsection{The Frozen Pass}
+A forced landing leaves the traveler below the fortress for a 95-second blizzard. A winter tent intercepts overhead precipitation while a nearby bonfire restores body warmth. Four single-use logs are drawn from ten possible sites. Five eastern pines each yield three logs; excess bundles remain beside the stump. Each log restores up to 35 fuel points. An empty fire can be rekindled. Once the sky clears, walking east to the pass marker completes the journey.
+\clearpage
+\subsection{The Storm Siege}
+The watchtower archers mistake the traveler for a raider. A 2,820-unit stone road connects three camp tool sites to a crank just before the moat. The pack holds one wrench. The first two break at 33 and 66 percent, leaving the bridge at its attained angle. A third push lays the deck across the water. The guards cease fire, the gate opens and entering the far courtyard leads from Stage Clear to Victory.
+
+Two watch-sheds provide cover on the road. Tower arrows become more accurate and damaging near the crank. A separate lightning system marks a ground zone for four seconds before a jagged bolt lands. A five-point Battle Shield can absorb arrows until it breaks; returning to the workbench repairs it. The camp tent shelters the traveler from rain without restoring health.
+
+\subsection{Endless Downpour}
+Endless play stays on the green riverbank. The temporal wave repeats while density and speed increase with survival time. Banked cargo remains valuable after the boat's drawn stack reaches capacity: the presentation saturates independently of the score. The score combines whole seconds survived, fifty points per banked item and drops dodged. One tenth of the score, rounded down, becomes coins.
+
+\subsection{Dialogue and travel}
+A story card establishes the objective. A two-line parchment exchange then pauses the action while the player's name, composited head portrait and mood icon identify the speaker. The player can finish the text reveal, advance or skip. Three skippable, roughly six-second scenes connect the chapters.
+
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}Y@{}}\toprule
+\textbf{Transition}&\textbf{Visual continuity}\\\midrule
+River Passage & The moving boat carries the traveler, companion and sacks across animated water under rain.\\
+Above the Clouds & Clouds pass the ascending balloon as the palette cools and snow appears. The basket rim masks the traveler's lower body; the companion is absent.\\
+Approach to the Fortress & The runner and companion follow a snow-capped ridge past pines as the horizon darkens and lightning illuminates the approach.\\\bottomrule
+\end{tabularx}
+% Optional screenshot: replace the following note with an image and caption if desired.
+\note{\textbf{Optional gameplay plate.} A paired view of the raised and lowered drawbridge would show the relationship between crank progress, deck angle and the courtyard entrance.}
+\clearpage
+\section{Gameplay Mechanics, Progression \& Customization}
+\subsection{Weather, movement and defence}
+A 16.5-second storm cycle gives the player a 4.5-second calm, a 5.5-second build and a 6.5-second peak and release. The HUD wind arrow anticipates the change in drop angle. Shuffled horizontal spawning lanes distribute real drops across the camera, including extra space for wind drift. Gentle drizzle, oblique needles and heavier accelerating drops have different trajectories and damage. Roofs interrupt their descent. The Canopy deflects shallow-angle rain, Aegis absorbs three hits, Crimson Elixir heals, and Swiftwind improves mobility under load.
+
+\begin{tabularx}{\linewidth}{@{}lcccY@{}}\toprule
+\textbf{Story setting}&\textbf{Easy}&\textbf{Medium}&\textbf{Hard}&\textbf{Interpretation}\\\midrule
+Harvest pressure &0.60&0.78&1.00&Original harvest tuning is Hard.\\
+Later chapters &0.70&1.00&1.28&Original later-stage tuning is Medium.\\
+Coin multiplier &0.80&1.00&1.35&Applied after tier and replay calculations.\\\bottomrule
+\end{tabularx}
+
+Pressure influences density, damage and speed; Harvest on Medium uses a separate 0.90 speed factor. Winter exposure and siege attack intervals also respond to tuning. The fire restores 22 warmth points per second; baseline exposure costs 2.8 per second. At zero warmth, hypothermia costs six HP per second. The dimming fire and frost vignette communicate different risks.
+
+\subsection{Controls and access}
+Desktop movement uses A/D or the arrow keys; W, Up or Space jumps, Shift dashes and E interacts. F or the right mouse button raises an intact siege shield anywhere. Operating the crank automatically braces it against arrows while durability remains. Landscape touch controls separate directional movement from Jump, Dash, context-sensitive Interact and the chapter-specific Shield control. The portrait orientation prompt, objective markers, low-health pulse and skippable dialogue aid navigation and readability.
+
+\subsection{Stars and the persistent record}
+Any clear earns one star. Two stars require at least half of maximum HP and a clear within 1.65 times the chapter's fast time. Three need at least three quarters of maximum HP within the fast time: 100, 115, 112 and 105 seconds respectively. Tier rewards are 50, 100 and 175 coins. A replay pays the improvement over the previous best tier plus 20 coins, before the difficulty adjustment. The profile retains best score, fastest clear and best stars separately. All four chapters are accessible in the current testing configuration.
+\clearpage
+\subsection{Wardrobe, companions and feedback}
+The wardrobe offers five skin tones, five hair choices, two base shirts and tinted variants, trousers, shoes and boots. Optional hats and companions both start at None. Five dog coats, a fat cat, a fox and a hovering wisp can accompany the player. Previewing an outfit shows how its layers read together in motion. Purchases and equipped selections persist locally. Paid hair costs 60 coins; coloured shirts, trousers, hats and pets cost 90 each; boots cost 120. Two gear purchases at 150 each affect play: Traveler's Flask increases starting maximum HP and Swift Boots Charm improves dash recovery.
+
+Four ambient loops distinguish menu, survival (Harvest and Endless), frontier (Forge and Pass) and siege. Desktop fades between tracks and allocates four short-effect voices per sound. Mobile loops media-element audio and decodes effect buffers for Web Audio; a user gesture unlocks playback and backgrounding suspends music. The sound preference governs both. Jump, dash, hurt, pickup, deposit, work, shield block and break, healing, coins, menu clicks and stage clear each have mapped cues. Wrench snap and bridge lock give the crank distinct audible milestones.
+
+\section{Computer Graphics \& Rendering Techniques}
+\subsection{World space, camera space and the display}
+Distant sky and landscape layers move more slowly than the camera, so relative displacement conveys depth without a 3D model. Organic tree clusters and muted roadside props occupy the middle distance. Terrain height at a world coordinate supplies a common vertical reference for feet, trunk bases and impacts. The pass interpolates between elevation knots; the siege approach uses flat stretches, ramps and a recessed moat. Nearest-neighbour scaling preserves hard edges when sprites enlarge. The HUD is drawn in viewport space so camera travel cannot move the meters.
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={box,text width=3.65cm}]
+\node(a) at (0,0){Sky and atmosphere};\node(b) at (4.6,0){Parallax layers};\node(c) at (9.2,0){Terrain and grounded props};
+\node(d) at (9.2,-1.4){Composited player and companion};\node(e) at (4.6,-1.4){Hazards and effects};\node(f) at (0,-1.4){HUD and parchment dialogue};
+\foreach \a/\b in {a/b,b/c,c/d,d/e,e/f}{\draw[flow] (\a)--(\b);}
+\end{tikzpicture}\par\small\textit{Figure 1. Conceptual back-to-front frame composition.}\end{center}
+\clearpage
+\subsection{One animation grid, many appearances}
+The GandalfHardcore character layers share an $800\times448$ sheet. Selecting an outfit composites skin, pants, shirt, footwear, hair and hat in that order. Transparent pixels reveal earlier layers. The result is sliced into $80\times64$ cells; the same assembled image supplies the portrait, so a new hat also appears in dialogue. The manifest records the usable count in each row, preventing blank trailing cells from entering the animation.
+\begin{center}\begin{tabular}{lrrrrrrr}\toprule
+Row index&0&1&2&3&4&5&6\\
+Pose&Idle&Walk&Run&Jump&Arms up&Arm action&Hurt/fall\\
+Usable frames&5&8&8&4&4&6&10\\\bottomrule\end{tabular}\end{center}
+
+The companion follows a trailing target rather than occupying a rigid offset from the player. Ground pets switch between rest and locomotion and follow surface elevation. Horizontal mirroring accounts for the cat's native left-facing artwork. The wisp instead follows the shoulder with periodic vertical motion and a translucent glow. During the balloon crossing a clip rectangle exposes only the upper body above the basket rim.
+
+\subsection{Separating action from scenery}
+A deeper slate tint reduces the brightness of distant winter mountains. Dark outlines and bright cyan-white cores make hazardous ice legible against both snow and sky. Velocity-aligned streaks communicate direction; splashes mark contact. Siege lightning separates a ground warning from the strike itself. A pulsing red border signals low health while leaving the player's immediate path visible.
+
+The Character Effects sheets supply buff bursts, healing hearts, dash lines, debuffs for cold or shield loss, impact bursts and celebratory stars. The Emojis and Icons pack contributes portrait reactions, pixel coins and bobbing quest markers. These cues distinguish the current objective from scenery without adding a permanent caption to every object. Bundled Almendra headings and Alegreya text give menus, parchment and chat a consistent typographic hierarchy.
+
+\note{\textbf{Asset provenance in the repository.} Character, Hats, Pet Companion, Archer, FREE Platformer and HP Bar artwork supply the principal figures, environments and gauges. The manifest distinguishes whole sheets, cropped regions, hat layers, polish sheets and audio paths. Its inventory also includes assets such as the portal and blizzard sheet; inclusion alone does not establish use in the current winter objective.}
+\clearpage
+\section{System Architecture \& Cross-Platform Design}
+Qt Widgets owns desktop input, timers and painting. The game widget coordinates the player, rain and item systems, chapter-specific simulations and the HUD. Android runs a separate Vanilla JavaScript implementation using Canvas in a Capacitor WebView. Both read the same asset metadata, but scoring, input and simulation are implemented in each client. The service only needs a score summary or a chat event to connect the two communities.
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={box,text width=3.65cm}]
+\node(a) at (0,0){Shared asset pipeline\\manifest and media};
+\node(b) at (4.6,.75){PC client\\Qt and local profile};
+\node(c) at (4.6,-.75){Android client\\Canvas and local profile};
+\node(d) at (9.2,0){Render backend\\FastAPI / Uvicorn};
+\node(e) at (9.2,-2.25){SQLite\\scores and chat};
+\node(f) at (4.6,-2.25){UptimeRobot\\optional external check};
+\draw[flow](a)--(b);\draw[flow](a)--(c);\draw[flow,<->](b)--(d);\draw[flow,<->](c)--(d);\draw[flow,<->](d)--(e);
+\draw[flow,dashed](f.east)--(7.13,-2.25)--(7.13,-.8)--(d.south west);
+\end{tikzpicture}\par\small\textit{Figure 2. Local simulation, shared inputs and community services.}\end{center}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{Interface}&\textbf{Contract}\\\midrule
+GET /health & Service status and current WebSocket connection count.\\
+GET /api/leaderboard & Top 30 entries by total points. Three rivals seed an empty table.\\
+POST /api/score & Keeps the best stars, story score and Endless score per name and platform; returns board and player rank and broadcasts an update.\\
+GET /api/chat/history & Latest 40 persisted messages, returned in chronological order.\\
+WS /ws/chat & Name and platform identify the connection. Presence changes, validated chat (1--200 trimmed characters) and leaderboard notifications reach connected clients.\\\bottomrule
+\end{tabularx}
+
+Total points equal story score plus Endless best plus 500 times total stars. PC and MOB badges identify the origin. Local play and profiles survive loss of connectivity; Community can reconnect and refresh. The Render Blueprint configures a health check. An external UptimeRobot keyword monitor could check the status response; the repository supplies no monitor configuration or uptime measurements.
+\clearpage
+\section{Build Pipeline, Packaging \& Distribution}
+Desktop CI runs parallel Windows and macOS Release builds using CMake and Qt 6.9.3 with Multimedia and WebSockets. Windows staging copies the executable and assets, deploys Qt and the compiler runtime and verifies the Schannel TLS plugin. On macOS the workflow copies assets into the application resources, embeds Qt, ad-hoc signs the bundle and archives it. Relevant pushes and manual dispatch trigger desktop builds.
+
+The Android workflow runs on Ubuntu for relevant main-branch pushes or manual dispatch. Node 22 builds the Vite site after copying runtime media and local fonts; Capacitor synchronizes the output into the Android project. Java 21 and Gradle assemble a debug APK. Both workflows accept a manual server URL ahead of the repository variable. Desktop receives it through CMake, mobile through Vite. Settings retain an editable local override.
+
+\begin{tabularx}{\linewidth}{@{}p{.17\linewidth}YYY@{}}\toprule
+\textbf{Property}&\textbf{Windows}&\textbf{macOS}&\textbf{Android}\\\midrule
+Stack&C++17, Qt 6&C++17, Qt 6&JavaScript, Vite, Capacitor\\
+Renderer&QPainter&QPainter&Canvas 2D\\
+Audio&Qt Multimedia&Qt Multimedia&Media element and Web Audio\\
+Profile&AppDataLocation, JSON&AppDataLocation, JSON&WebView local storage\\
+Assets&Beside executable&Bundle resources&Packaged web assets\\
+Artifact&x64 standalone ZIP&ZIP containing .app&Debug APK\\\bottomrule
+\end{tabularx}
+
+Desktop resolution looks beside the executable and within bundle resources before developer fallbacks. A writable OS application-data directory separates progress from the installed media. Mobile resolves relative asset paths so the WebView can draw a complete scene offline. A shared URL can therefore change independently of where artwork is installed.
+
+The Render Blueprint describes a free Python service rooted in the server directory. Uvicorn binds to the platform port, while a configurable database path locates SQLite. Static mounts are conditional: a full checkout can serve the mobile site and common sprites; an API-only deployment returns service status at its root. The checked-in Blueprint specifies no persistent disk. Retention across infrastructure replacement depends on how storage is provisioned.
+\clearpage
+\section{Key Engineering Challenges \& Solutions}
+\textbf{Keeping two renderers consistent.} A Qt image and a Canvas bitmap have different drawing APIs. A common frame grid, per-row lengths and explicit layer order give both clients a reproducible visual contract. Game-specific constants still require comparison across implementations. Timed clear thresholds are a useful regression case because a small drift would change rewards on only one platform.
+
+\textbf{Grounding transparent artwork.} Aligning the player by the full rectangle would align transparent padding too. The artwork's feet and the terrain height provide a visible contact point. In the ridge cutscene, the same height function locates traveler and companion at their respective horizontal coordinates. Trunks can stand upright even when their bases occupy different elevations.
+
+\textbf{Keeping hazards readable.} A uniformly bright winter backdrop reduces snow contrast, and uniform rows of riverbank trees compete with objectives. The winter palette separates depth through tint and edge contrast. Irregular green foliage clusters leave clearings near camp and dock. The HUD wind cue and the phased lightning warning give advance information beyond the projectile's current position.
+
+\textbf{Packaging and service availability.} Bundling libraries, TLS support and media reduces dependence on a development machine. Local saves and offline Community behavior decouple a connection failure from a running chapter. A health endpoint lets operators measure availability; the game can remain playable during a free-service cold start.
+
+\section{Conclusion \& Future Scope}
+Rain Defender uses the same few actions---move, shelter, carry and interact---to create four distinct survival problems. Its most consequential graphics decisions also explain its rules: a rising balloon records forge progress, a shrinking fire exposes diminishing warmth, and a lowering bridge shows how much work survives the next return to camp. Shared sprites, animation metadata and local audio give the native and web renderers a common visual and audible vocabulary.
+
+Possible extensions include cooperative rooms with synchronized simulation, additional chapters or bosses, authenticated cloud profiles and signed store releases. Cooperative play would require a protocol for authoritative movement, hazard timing and shared objectives beyond the current chat and score service. Cloud profiles would likewise need identity and conflict resolution before they could replace device-local progress.
+
+\note{\textbf{Repository evidence.} Campaign, Profile, RainSystem, stage controllers and Interludes define desktop rules; mobile game, finalStages, polish and save modules implement their counterparts. The asset manifest, client audio managers, server entry point, Render Blueprint and two build workflows establish the media, service and packaging contracts discussed here.}
+\end{document}

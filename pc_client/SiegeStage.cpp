@@ -17,7 +17,7 @@ void SiegeStage::tickLightning(double dt,Player &p) {
     bolt=std::max(0.,bolt-dt);
     if(progress>=100) {warning=-1;return;}
     if(warning<0) {
-        nextStrike-=dt;
+        nextStrike-=dt*p.hazard;
         if(nextStrike<=0 && !Siege::tent(p.x) && p.x<Siege::courtyard) {
             target=std::clamp(p.x+randomBetween(-28,28),310.,Siege::moat-30.);
             warning=0;
@@ -30,7 +30,7 @@ void SiegeStage::tickLightning(double dt,Player &p) {
     effect({target,Siege::groundY(target)});
     if(std::abs(p.x-target)<=40+p.hitbox().width()/2 && !Siege::tent(p.x) && p.x<Siege::courtyard) {
         bool guarded=p.shieldUp && p.durability;
-        p.hp=std::max(0,p.hp-(guarded?15:38));
+        p.hp=std::max(0,p.hp-qRound((guarded?15:38)*p.hazard));
         if(guarded)damageShield(p,2);
     }
 }
@@ -39,12 +39,12 @@ void SiegeStage::tickArchers(double dt,Player &p) {
     for(auto &tower:towers) {
         double dx=p.x-tower.x, distance=std::abs(dx);
         tower.release=std::max(0.,tower.release-dt);
-        tower.next-=dt;
+        tower.next-=dt*p.hazard;
         if(tower.next>0) continue;
         tower.draw+=dt;
         if(tower.draw<.72) continue;
         tower.draw=0;tower.release=.24;
-        double travel=std::max(.3,distance/610);
+        double travel=std::max(.3,distance/(610*p.hazard));
         QPointF velocity(dx/travel,(p.feetY-44-tower.y)/travel- .5*125*travel);
         double spread=distance>1000?18:distance>500?10:2.5;
         double tilt=randomBetween(-spread,spread)*.01745329252;
@@ -60,10 +60,10 @@ void SiegeStage::tickArchers(double dt,Player &p) {
         for(int x:Siege::crates) if(QRectF(x-24,Siege::groundY(x)-38,48,38).contains(pos))stop=true;
         if(!stop && p.hitbox().contains(pos)) {
             stop=true;
-            if((p.shieldUp || cranking) && p.durability) damageShield(p,1);
+            if(shieldRaised(p)) damageShield(p,1);
             else if(p.ward && !cranking){--p.ward;effect(pos);}
             else {
-                p.hp=std::max(0,p.hp-it->damage);
+                p.hp=std::max(0,p.hp-qRound(it->damage*p.hazard));
                 if(cranking){interrupted=true;cranking=false;}
             }
         }
@@ -74,11 +74,8 @@ void SiegeStage::tick(double dt,Player &p,bool use,bool pressed) {
     breakBanner=std::max(0.,breakBanner-dt);
     clock+=dt;shake=std::max(0.,shake-dt);
     if(!use)interrupted=false;
-    if(Siege::near(p.x,Siege::camp) && Siege::tent(p.x) && p.grounded) {
-        heal+=dt*12;int hp=int(heal);p.hp=std::min(p.maxHp,p.hp+hp);heal-=hp;
-    }
     if(pressed && p.grounded) {
-        if(Siege::near(p.x,Siege::repair)){p.durability=5;effect({Siege::repair,566});}
+        if(Siege::tent(p.x) || Siege::near(p.x,Siege::repair)){p.durability=5;effect({p.x,p.feetY-55});}
         for(size_t i=0;i<available.size();++i){
             if(!p.carried && available[i] && Siege::near(p.x,Siege::toolSpots[i])){
                 available[i]=false;p.carried=1;break;
@@ -115,7 +112,7 @@ void SiegeStage::drawWorld(QPainter &p,const Assets &a,double camera) const {
     for(int i=0;i<16;++i){
         const auto &tree=a.siegeTrees[(i*5+i/3)%a.siegeTrees.size()];
         int h=140+(i*67)%118, x=treeline[i];
-        prop(tree,x,h*tree.width()/tree.height(),h,3+i%4);
+        prop(tree,x,h*tree.width()/tree.height(),h);
     }
     p.drawImage(0,0,a.siegeGround);
     for(int i=0;i<42;++i){
@@ -203,14 +200,15 @@ void SiegeStage::drawWorld(QPainter &p,const Assets &a,double camera) const {
             tower.release>0?std::clamp(8+int((.24-tower.release)/.08),8,10):std::min(7,int(tower.draw/.09));
         p.save();p.translate(tower.x+42,top-5);p.scale(-1.6,1.6);
         p.drawImage(0,-64,grid[row][col]);p.restore();
-        lantern(tower.x+16,483);prop(a.torch[int(clock*9)%6],tower.x+16,46,46,76);
+        lantern(tower.x+16,483);
     }
     stone({2350,385,98,22});
     p.save();p.setClipRect(QRect(2362,405,80,174),Qt::IntersectClip);
     for(int i=0;i<7;++i)p.fillRect(2364+i*11,400-int(185*gate),5,179,QColor("#39383e"));
     for(int i=0;i<4;++i)p.fillRect(2362,415+i*41-int(185*gate),80,7,QColor("#49494c"));
     p.restore();
-    p.drawImage(QRect(2381,316,60,74),a.angel);
+    prop(a.angel,1940,64,64);
+    for(int x:{244,2002})prop(a.torch[int(clock*9)%6],x,48,48);
     p.save();p.translate(Siege::hinge,Siege::deckY);p.rotate(90*(1-progress/100));
     p.fillRect(-200,0,202,14,QColor("#493932"));
     for(int i=0;i<16;++i)p.drawImage(QRect(-200+i*13,0,12,11),a.timber);
@@ -238,7 +236,7 @@ void SiegeStage::drawWorld(QPainter &p,const Assets &a,double camera) const {
     }
 }
 void SiegeStage::drawAction(QPainter &p,const Player &player,const Assets &assets) const {
-    if(player.shieldUp || (cranking && player.durability)){
+    if(shieldRaised(player)){
         p.save();p.translate(qRound(player.x)+18*player.facing,qRound(player.feetY)-49);
         p.scale(player.facing,1);p.rotate(-16);
         p.setPen(QPen(QColor("#b8c4cd"),3));p.setBrush(QColor("#755038"));
@@ -271,7 +269,7 @@ void SiegeStage::drawAction(QPainter &p,const Player &player,const Assets &asset
     }
     for(auto &s:sparks)p.fillRect(qRound(s.pos.x()),qRound(s.pos.y()),3,3,s.wood?QColor("#ba8c5c"):QColor("#fff3bc"));
     QString label;
-    if(Siege::near(player.x,Siege::repair))label="[E] Repair Battle Shield";
+    if(Siege::tent(player.x) || Siege::near(player.x,Siege::repair))label="[E] Repair Battle Shield";
     for(size_t i=0;i<available.size();++i)
         if(available[i] && !player.carried && Siege::near(player.x,Siege::toolSpots[i]))
             label=i==1?"[E] Take Wrench + Repair Shield":"[E] Take Wrench";

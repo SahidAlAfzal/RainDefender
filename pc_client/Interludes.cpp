@@ -37,7 +37,7 @@ void GameWidget::paintPet(QPainter &p,QString id,double x,double y,bool moving,i
     const auto it=assets.sheets.constFind(id);if(it==assets.sheets.cend())return;
     bool floats=id=="Wisp with outline";
     const auto &row=it.value()[moving && !floats?1:0];
-    p.save();p.translate(qRound(x),qRound(y));p.scale(facing,1);
+    p.save();p.translate(qRound(x),qRound(y));const bool baseFacesLeft=id=="GandalfHardcore fat cat";p.scale(baseFacesLeft?-facing:facing,1);
     if(floats){p.translate(0,-72+4*std::sin(elapsed*3));p.setPen(Qt::NoPen);p.setBrush(QColor(81,220,242,48));p.drawEllipse(-22,-35,44,40);}
     p.drawImage(QRect(-32,-64,64,64),row[int(elapsed*(moving?10:6))%row.size()]);p.restore();
 }
@@ -47,6 +47,7 @@ void GameWidget::drawTravel(QPainter &p) const{
     for(int i=0;i<sky.size();++i)p.drawImage(QRect(-int(t*(60+i*20)),0,1700,720),sky[i]);
     p.fillRect(0,0,1280,720,ch==1?QColor(175,205,225,int(145*t)):QColor(28,28,52,65+int(t*55)));
     for(int i=0;i<6;++i)p.drawImage(QRect(int(std::fmod(1600+i*266-travel*(18+i*8),1600.))-150,i%3*63,260,100),assets.clouds[i]);
+    auto ridge=[](double u){return qRound(495-46*u/1280.+12*std::sin(u/175.));};
     int x=160+int(t*840),y=470;
     if(ch==0){
         for(int i=-1;i<22;++i)p.drawImage(QRect(i*64-int(t*63),490,65,240),assets.sheets["animated_water_tiles"][2][int(travel*7)%20]);
@@ -57,12 +58,24 @@ void GameWidget::drawTravel(QPainter &p) const{
         y-=int(t*180);p.drawImage(QRect(x-100,y-238,200,260),assets.balloon);
         p.setPen(QColor(235,250,255,int(240*t)));for(int i=0;i<70;++i)p.drawPoint((i*37+int(travel*66))%1280,(i*67+int(travel*44))%620);
     }else{
-        p.fillRect(0,y,1280,250,QColor("#47515e"));p.fillRect(0,y,1280,7,QColor("#d7e6ee"));
+        p.setOpacity(.35+.5*t);p.drawImage(QRect(690-int(t*80),58,660,415),assets.skies[0][2]);p.setOpacity(1);
+        for(int i=0;i<12;++i){int u=i*123-int(45*t);int h=80+i%4*26;p.drawImage(QRect(u,ridge(u)-h,86,h),assets.largePine);}
+        for(int u=0;u<1280;u+=2){int h=ridge(u);p.fillRect(u,h,2,720-h,QColor("#47515e"));p.fillRect(u,h,2,7,QColor("#d7e6ee"));}
+        y=ridge(x);
         if(std::sin(travel*3)>0.99)p.fillRect(0,0,1280,720,QColor(225,230,255,48));
     }
     const auto &row=assets.sheets.constFind("p1").value()[ch==2?assets.run:assets.idle];
-    p.drawImage(QRect(x-80,y-112,160,128),row[int(travel*9)%row.size()]);
-    paintPet(p,profile.equippedCompanion,x-50,y,ch==2,1);
+    int frame=int(travel*9)%row.size();
+    if(ch==1){
+        int rim=y-16;p.save();p.setClipRect(QRect(x-27,rim-58,54,58),Qt::IntersectClip);
+        p.drawImage(QRect(x-60,rim-63,120,96),row[frame]);p.restore();
+    }else if(ch==2){
+        p.save();p.translate(x,y);p.scale(-2,2);p.drawImage(QPoint(-40,-assets.feet[assets.run][frame]),row[frame]);p.restore();
+        paintPet(p,profile.equippedCompanion,x-50,ridge(x-50),true,1);
+    }else{
+        p.drawImage(QRect(x-80,y-112,160,128),row[frame]);
+        paintPet(p,profile.equippedCompanion,x-50,y,false,1);
+    }
     p.fillRect(0,625,1280,95,QColor(20,26,35,215));p.setFont(QFont("Almendra",22,QFont::Bold));p.setPen(QColor("#f0d8a7"));
     p.drawText(80,680,QStringList{"River Passage","Above the Clouds","Approach to the Fortress"}[ch]);
     p.setFont(QFont("Alegreya",15));p.drawText(1010,678,"Skip [Space / Click] →");

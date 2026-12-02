@@ -12,7 +12,7 @@
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <functional>
-#include <QSoundEffect>
+#include "AudioManager.h"
 class GameWidget : public QWidget {
 public:
     GameWidget();
@@ -73,7 +73,8 @@ private:
     double warm=0, flash=0, popupTime=0, screenTime=0, popupX=0;
     bool hauling() const {return campaign.chapter==0 && !campaign.endless;}
     bool forgeChapter() const {return campaign.chapter==1 && !campaign.endless;}
-    QSoundEffect wrenchSnap,bridgeThud;
+    AudioManager audio;
+    double workAt=0;
     SiegeStage siege;
     bool siegeUse=false,mouseShield=false;
     bool siegeChapter() const {return campaign.chapter==3 && !campaign.endless;}

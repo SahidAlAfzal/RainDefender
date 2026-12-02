@@ -35,7 +35,7 @@ if(APPLE AND TARGET WrapOpenGL::WrapOpenGL)
     endif()
 endif()
 
-add_executable(RainDefender WIN32 MACOSX_BUNDLE main.cpp Profile.cpp NetworkService.cpp NetworkService.h Menu.cpp Assets.cpp Player.cpp RainSystem.cpp ItemSystem.cpp HudRenderer.cpp GameWidget.cpp Screens.cpp Interludes.cpp Campaign.cpp ForgeStage.cpp FrozenPass.cpp SiegeStage.cpp)
+add_executable(RainDefender WIN32 MACOSX_BUNDLE main.cpp AudioManager.cpp Profile.cpp NetworkService.cpp NetworkService.h Menu.cpp Assets.cpp Player.cpp RainSystem.cpp ItemSystem.cpp HudRenderer.cpp GameWidget.cpp Screens.cpp Interludes.cpp Campaign.cpp ForgeStage.cpp FrozenPass.cpp SiegeStage.cpp)
 set_target_properties(RainDefender PROPERTIES AUTOMOC ON)
 target_link_libraries(RainDefender PRIVATE Qt6::Widgets Qt6::Multimedia Qt6::Network Qt6::WebSockets)
 target_compile_definitions(RainDefender PRIVATE RAIN_DEFAULT_SERVER_URL=\"${RAIN_DEFAULT_SERVER_URL}\")

@@ -11,6 +11,7 @@ struct RainSystem {
     struct Splash {int x,y; double life;};
     std::vector<Splash> splashes;
     int worldWidth=Arena::width;
+    double speedScale=1,damageScale=1;
     double spawnTime=0;
     int cloudCount() const {return (worldWidth+439)/440;}
     int cloudWidth(int k) const {return 140+(k*37)%80;}
@@ -19,6 +20,7 @@ struct RainSystem {
     double seasonTime=0,density=1,strikeIn=5,warning=0,bolt=0,strikeX=0;
     bool blizzard=false, passWeather=false;
     int chillHit=0;
+    bool shieldImpact=false;
     double beatTime() const {return std::fmod(seasonTime,16.5);}
     const char *beatName() const {return beatTime()<4.5?"Calm Break":beatTime()<10?"Wind Shift & Build-Up":"Peak Squall";}
     double windAt(double time) const;
